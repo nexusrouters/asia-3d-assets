@@ -1,0 +1,2768 @@
+[
+  {
+    "name": "apartment_block",
+    "category": "buildings",
+    "title": "Apartment block",
+    "size_m": {
+      "length": 16.2,
+      "width": 24.0,
+      "height": 43.6
+    },
+    "triangles": 39516,
+    "triangles_lod1": 34928,
+    "triangles_lod2": 16772,
+    "parts": [
+      "apartment_block"
+    ],
+    "material": [
+      "concrete",
+      "metal_dark",
+      "window_glass",
+      "wall",
+      "frame_white",
+      "wall_b",
+      "white_plastic",
+      "tarp_blue",
+      "cloth_red",
+      "wall_white",
+      "tank_orange",
+      "metal"
+    ],
+    "folder": "assets/buildings/apartment_block",
+    "files": {
+      "apartment_block.glb": 2835460,
+      "apartment_block_lod1.glb": 2649656,
+      "apartment_block_lod2.glb": 1379000
+    }
+  },
+  {
+    "name": "bubble_tea_stand",
+    "category": "buildings",
+    "title": "Bubble tea stand",
+    "brand": "Boboru",
+    "size_m": {
+      "length": 1.97,
+      "width": 2.52,
+      "height": 3.86
+    },
+    "triangles": 5136,
+    "triangles_lod1": 2724,
+    "triangles_lod2": 1508,
+    "parts": [
+      "bubble_tea_stand"
+    ],
+    "material": [
+      "lavender",
+      "pink",
+      "cap_white",
+      "metal_dark",
+      "boboru_sign",
+      "cup_print",
+      "boboru_menu",
+      "milk_tea",
+      "gas_green",
+      "amber",
+      "shop_glass",
+      "metal",
+      "pearl",
+      "rubber_black",
+      "bulb"
+    ],
+    "folder": "assets/buildings/bubble_tea_stand",
+    "files": {
+      "bubble_tea_stand.glb": 299632,
+      "bubble_tea_stand_lod1.glb": 228336,
+      "bubble_tea_stand_lod2.glb": 183568
+    }
+  },
+  {
+    "name": "cluster_gate",
+    "title": "Housing cluster gate",
+    "style": "gated estate in Greater Jakarta; invented name-free design",
+    "category": "buildings",
+    "triangles_lod2": 290,
+    "triangles_lod1": 806,
+    "triangles": 1630,
+    "size_m": {
+      "length": 5.2,
+      "width": 44.0,
+      "height": 8.4
+    },
+    "parts": [
+      "portal",
+      "guard_post",
+      "barriers",
+      "walls",
+      "sign"
+    ],
+    "material": [
+      "concrete",
+      "glass_blue",
+      "hedge",
+      "paint_yellow",
+      "seat_red",
+      "sign_white",
+      "steel_dark",
+      "stone_dark",
+      "wall_cream",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/cluster_gate",
+    "files": {
+      "cluster_gate.glb": 216268,
+      "cluster_gate_lod1.glb": 160692,
+      "cluster_gate_lod2.glb": 126680
+    }
+  },
+  {
+    "name": "cluster_house",
+    "title": "Cluster house, two storeys",
+    "style": "tropical minimalist estate house",
+    "category": "buildings",
+    "triangles_lod2": 272,
+    "triangles_lod1": 292,
+    "triangles": 407,
+    "size_m": {
+      "length": 13.9,
+      "width": 7.88,
+      "height": 9.11
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "roof",
+      "carport",
+      "garden"
+    ],
+    "material": [
+      "cladding_grey",
+      "glass_blue",
+      "grass_pitch",
+      "hedge",
+      "paint_white",
+      "paving_grey",
+      "steel_dark",
+      "stone_dark",
+      "tiles_grey",
+      "wall_cream",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/cluster_house",
+    "files": {
+      "cluster_house.glb": 210320,
+      "cluster_house_lod1.glb": 201040,
+      "cluster_house_lod2.glb": 199624
+    }
+  },
+  {
+    "name": "coffee_kiosk",
+    "category": "buildings",
+    "title": "Coffee kiosk",
+    "brand": "Kopi Larung",
+    "size_m": {
+      "length": 3.653,
+      "width": 4.1,
+      "height": 3.55
+    },
+    "triangles": 4686,
+    "triangles_lod1": 3416,
+    "triangles_lod2": 554,
+    "parts": [
+      "coffee_kiosk"
+    ],
+    "material": [
+      "concrete",
+      "planks_warm",
+      "terracotta",
+      "cream",
+      "larung_menu",
+      "coffee_dark",
+      "timber",
+      "metal",
+      "larung_sign",
+      "metal_dark",
+      "shelf_white",
+      "cap_white",
+      "coffee_label",
+      "bulb"
+    ],
+    "folder": "assets/buildings/coffee_kiosk",
+    "files": {
+      "coffee_kiosk.glb": 1307712,
+      "coffee_kiosk_lod1.glb": 1257704,
+      "coffee_kiosk_lod2.glb": 1140464
+    }
+  },
+  {
+    "name": "fore_coffee",
+    "title": "Coffee shop, Fore Coffee",
+    "style": "glass shopfront with a green fascia; plain lettering, not the brand's logo",
+    "trademark": "Fore Coffee is a trademark of its owner; this is an unofficial model",
+    "category": "buildings",
+    "triangles_lod2": 366,
+    "triangles_lod1": 942,
+    "triangles": 1750,
+    "size_m": {
+      "length": 11.0,
+      "width": 11.2,
+      "height": 4.6
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "frame",
+      "fascia",
+      "sign",
+      "counter",
+      "seating",
+      "planters"
+    ],
+    "material": [
+      "glass_blue",
+      "hedge",
+      "paint_green",
+      "paint_white",
+      "paving_grey",
+      "roof_slab",
+      "sign_white",
+      "steel_dark",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/fore_coffee",
+    "files": {
+      "fore_coffee.glb": 226480,
+      "fore_coffee_lod1.glb": 173320,
+      "fore_coffee_lod2.glb": 135648
+    }
+  },
+  {
+    "name": "fuel_station",
+    "category": "buildings",
+    "title": "Fuel station",
+    "brand": "Baranaga",
+    "size_m": {
+      "length": 15.0,
+      "width": 22.0,
+      "height": 5.8
+    },
+    "triangles": 3974,
+    "triangles_lod1": 2042,
+    "triangles_lod2": 578,
+    "parts": [
+      "fuel_station"
+    ],
+    "material": [
+      "concrete",
+      "frame_white",
+      "shop_wall",
+      "baranaga_sign",
+      "light_panel",
+      "violet",
+      "amber",
+      "pump_face",
+      "tarp_blue",
+      "rubber_black",
+      "metal",
+      "cap_green",
+      "cap_red",
+      "baranaga_totem",
+      "wall_white",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/fuel_station",
+    "files": {
+      "fuel_station.glb": 538564,
+      "fuel_station_lod1.glb": 473260,
+      "fuel_station_lod2.glb": 401664
+    }
+  },
+  {
+    "name": "guard_post",
+    "category": "buildings",
+    "title": "Night-watch post (pos ronda)",
+    "size_m": {
+      "length": 3.38,
+      "width": 3.75,
+      "height": 3.81
+    },
+    "triangles": 1304,
+    "triangles_lod1": 1166,
+    "triangles_lod2": 576,
+    "parts": [
+      "guard_post"
+    ],
+    "material": [
+      "concrete",
+      "timber",
+      "planks_warm",
+      "bamboo",
+      "thatch",
+      "metal_dark",
+      "sign_board",
+      "sign_text",
+      "bulb"
+    ],
+    "folder": "assets/buildings/guard_post",
+    "files": {
+      "guard_post.glb": 2355788,
+      "guard_post_lod1.glb": 2351472,
+      "guard_post_lod2.glb": 2318368
+    }
+  },
+  {
+    "name": "joglo",
+    "category": "buildings",
+    "title": "Joglo pavilion",
+    "size_m": {
+      "length": 12.4,
+      "width": 11.53,
+      "height": 8.04
+    },
+    "triangles": 1776,
+    "triangles_lod1": 1480,
+    "triangles_lod2": 728,
+    "parts": [
+      "joglo"
+    ],
+    "material": [
+      "concrete",
+      "floor_tiles",
+      "timber",
+      "gold_dome",
+      "roof_tiles",
+      "bulb",
+      "metal_dark"
+    ],
+    "folder": "assets/buildings/joglo",
+    "files": {
+      "joglo.glb": 2059816,
+      "joglo_lod1.glb": 2049328,
+      "joglo_lod2.glb": 1999580
+    }
+  },
+  {
+    "name": "kampung_house",
+    "category": "buildings",
+    "title": "Village house",
+    "size_m": {
+      "length": 10.33,
+      "width": 9.64,
+      "height": 5.66
+    },
+    "triangles": 2014,
+    "triangles_lod1": 1386,
+    "triangles_lod2": 746,
+    "parts": [
+      "kampung_house"
+    ],
+    "material": [
+      "concrete",
+      "floor_tiles",
+      "wall",
+      "frame",
+      "window_glass",
+      "timber",
+      "metal",
+      "wall_b",
+      "wall_white",
+      "roof_tiles",
+      "bulb"
+    ],
+    "folder": "assets/buildings/kampung_house",
+    "files": {
+      "kampung_house.glb": 2091508,
+      "kampung_house_lod1.glb": 2050736,
+      "kampung_house_lod2.glb": 2005176
+    }
+  },
+  {
+    "name": "kopi_tuku",
+    "title": "Neighbourhood coffee shop, Kopi Tuku",
+    "style": "white shopfront; plain lettering, not the brand's logo",
+    "trademark": "Tuku is a trademark of its owner; this is an unofficial model",
+    "category": "buildings",
+    "triangles_lod2": 236,
+    "triangles_lod1": 754,
+    "triangles": 1064,
+    "size_m": {
+      "length": 10.0,
+      "width": 9.5,
+      "height": 4.6
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "roof",
+      "awning",
+      "sign",
+      "counter"
+    ],
+    "material": [
+      "cladding_grey",
+      "glass_blue",
+      "hedge",
+      "lamp_amber",
+      "paint_white",
+      "paving_grey",
+      "roof_slab",
+      "sign_white",
+      "steel_dark",
+      "tiles_red",
+      "wood_dark",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/kopi_tuku",
+    "files": {
+      "kopi_tuku.glb": 234324,
+      "kopi_tuku_lod1.glb": 213052,
+      "kopi_tuku_lod2.glb": 124284
+    }
+  },
+  {
+    "name": "market_stall",
+    "category": "buildings",
+    "title": "Market stall",
+    "size_m": {
+      "length": 2.8,
+      "width": 3.3,
+      "height": 2.64
+    },
+    "triangles": 23984,
+    "triangles_lod1": 18450,
+    "triangles_lod2": 776,
+    "parts": [
+      "market_stall"
+    ],
+    "material": [
+      "bamboo",
+      "tarp_blue",
+      "tarp_orange",
+      "planks_old",
+      "planks_warm",
+      "timber",
+      "cloth_red",
+      "leaf_grass",
+      "tank_orange",
+      "banana_fruit",
+      "banana_flower",
+      "coconut",
+      "metal_dark",
+      "bulb"
+    ],
+    "folder": "assets/buildings/market_stall",
+    "files": {
+      "market_stall.glb": 1958164,
+      "market_stall_lod1.glb": 1807732,
+      "market_stall_lod2.glb": 1331996
+    }
+  },
+  {
+    "name": "minimarket",
+    "category": "buildings",
+    "title": "Convenience store",
+    "brand": "Kilato 24",
+    "size_m": {
+      "length": 10.2,
+      "width": 12.875,
+      "height": 5.5
+    },
+    "triangles": 65982,
+    "triangles_lod1": 5476,
+    "triangles_lod2": 3052,
+    "parts": [
+      "minimarket"
+    ],
+    "material": [
+      "concrete",
+      "shop_floor",
+      "wall_white",
+      "kilato_teal",
+      "kilato_coral",
+      "metal",
+      "shop_wall",
+      "light_panel",
+      "shop_glass",
+      "poster_a",
+      "poster_b",
+      "poster_c",
+      "kilato_sign",
+      "white_plastic",
+      "shelf_white",
+      "gas_green",
+      "gas_label",
+      "brass",
+      "rubber_black",
+      "water_blue",
+      "water_label",
+      "cap_white",
+      "chili",
+      "chili_label",
+      "cap_green",
+      "fish_amber",
+      "fish_label",
+      "cap_red",
+      "milk_label",
+      "tin",
+      "cup_label",
+      "lid_label",
+      "noodle_label",
+      "tea",
+      "tea_label",
+      "amber_glass",
+      "energy_label",
+      "cap_gold",
+      "metal_dark",
+      "kilato_pole"
+    ],
+    "folder": "assets/buildings/minimarket",
+    "files": {
+      "minimarket.glb": 3072208,
+      "minimarket_lod1.glb": 682828,
+      "minimarket_lod2.glb": 533348
+    }
+  },
+  {
+    "name": "shophouse",
+    "category": "buildings",
+    "title": "Shophouse (ruko)",
+    "size_m": {
+      "length": 12.64,
+      "width": 4.5,
+      "height": 13.48
+    },
+    "triangles": 4192,
+    "triangles_lod1": 3428,
+    "triangles_lod2": 1028,
+    "parts": [
+      "shophouse"
+    ],
+    "material": [
+      "floor_tiles",
+      "concrete",
+      "wall_b",
+      "wall_white",
+      "shutter",
+      "metal",
+      "metal_dark",
+      "frame_white",
+      "window_glass",
+      "white_plastic",
+      "sign_board",
+      "sign_text",
+      "plaster_worn",
+      "tank_orange"
+    ],
+    "folder": "assets/buildings/shophouse",
+    "files": {
+      "shophouse.glb": 1777804,
+      "shophouse_lod1.glb": 1757744,
+      "shophouse_lod2.glb": 1609448
+    }
+  },
+  {
+    "name": "small_mosque",
+    "category": "buildings",
+    "title": "Neighbourhood mosque (musholla)",
+    "size_m": {
+      "length": 11.3,
+      "width": 11.65,
+      "height": 11.39
+    },
+    "triangles": 9268,
+    "triangles_lod1": 7940,
+    "triangles_lod2": 2992,
+    "parts": [
+      "small_mosque"
+    ],
+    "material": [
+      "concrete",
+      "floor_tiles",
+      "wall_white",
+      "wall_b",
+      "dome_green",
+      "timber",
+      "gold_dome",
+      "window_glass",
+      "frame_white",
+      "metal"
+    ],
+    "folder": "assets/buildings/small_mosque",
+    "files": {
+      "small_mosque.glb": 1967340,
+      "small_mosque_lod1.glb": 1929420,
+      "small_mosque_lod2.glb": 1633348
+    }
+  },
+  {
+    "name": "split_gate",
+    "category": "buildings",
+    "title": "Split gate (candi bentar)",
+    "size_m": {
+      "length": 2.2,
+      "width": 12.24,
+      "height": 6.97
+    },
+    "triangles": 1580,
+    "triangles_lod1": 1276,
+    "triangles_lod2": 988,
+    "parts": [
+      "split_gate"
+    ],
+    "material": [
+      "concrete",
+      "brick"
+    ],
+    "folder": "assets/buildings/split_gate",
+    "files": {
+      "split_gate.glb": 1347036,
+      "split_gate_lod1.glb": 1332924,
+      "split_gate_lod2.glb": 1312764
+    }
+  },
+  {
+    "name": "tower_fins",
+    "category": "buildings",
+    "title": "Office tower with vertical fins",
+    "size_m": {
+      "length": 32.9,
+      "width": 32.0,
+      "height": 116.4
+    },
+    "triangles": 2992,
+    "triangles_lod1": 2460,
+    "triangles_lod2": 968,
+    "parts": [
+      "tower_fins"
+    ],
+    "material": [
+      "glass_blue",
+      "metal_dark",
+      "aluminium",
+      "window_glass",
+      "metal",
+      "wall",
+      "concrete",
+      "glass_bronze",
+      "white_plastic"
+    ],
+    "folder": "assets/buildings/tower_fins",
+    "files": {
+      "tower_fins.glb": 453380,
+      "tower_fins_lod1.glb": 429892,
+      "tower_fins_lod2.glb": 324264
+    }
+  },
+  {
+    "name": "tower_glass",
+    "category": "buildings",
+    "title": "Glass office tower",
+    "size_m": {
+      "length": 31.9,
+      "width": 37.0,
+      "height": 140.8
+    },
+    "triangles": 3148,
+    "triangles_lod1": 2616,
+    "triangles_lod2": 1332,
+    "parts": [
+      "tower_glass"
+    ],
+    "material": [
+      "glass_blue",
+      "metal_dark",
+      "aluminium",
+      "window_glass",
+      "metal",
+      "concrete",
+      "spandrel_blue",
+      "white_plastic"
+    ],
+    "folder": "assets/buildings/tower_glass",
+    "files": {
+      "tower_glass.glb": 446400,
+      "tower_glass_lod1.glb": 422628,
+      "tower_glass_lod2.glb": 331568
+    }
+  },
+  {
+    "name": "tower_ribbon",
+    "category": "buildings",
+    "title": "Office block with window bands",
+    "size_m": {
+      "length": 25.9,
+      "width": 35.0,
+      "height": 77.4
+    },
+    "triangles": 2144,
+    "triangles_lod1": 1612,
+    "triangles_lod2": 1000,
+    "parts": [
+      "tower_ribbon"
+    ],
+    "material": [
+      "glass_blue",
+      "metal_dark",
+      "aluminium",
+      "window_glass",
+      "metal",
+      "wall_white",
+      "concrete",
+      "glass_green",
+      "white_plastic"
+    ],
+    "folder": "assets/buildings/tower_ribbon",
+    "files": {
+      "tower_ribbon.glb": 395624,
+      "tower_ribbon_lod1.glb": 372136,
+      "tower_ribbon_lod2.glb": 328112
+    }
+  },
+  {
+    "name": "warung",
+    "category": "buildings",
+    "title": "Food stall (warung)",
+    "size_m": {
+      "length": 4.15,
+      "width": 4.3,
+      "height": 2.98
+    },
+    "triangles": 3092,
+    "triangles_lod1": 1822,
+    "triangles_lod2": 312,
+    "parts": [
+      "warung"
+    ],
+    "material": [
+      "concrete",
+      "planks_old",
+      "planks_warm",
+      "timber",
+      "roof_rusty",
+      "roof_metal",
+      "cloth_red",
+      "sign_text",
+      "frame",
+      "white_plastic",
+      "tank_orange",
+      "leaf_grass",
+      "window_glass",
+      "tarp_blue",
+      "metal_dark",
+      "bulb"
+    ],
+    "folder": "assets/buildings/warung",
+    "files": {
+      "warung.glb": 1807188,
+      "warung_lod1.glb": 1751480,
+      "warung_lod2.glb": 1673336
+    }
+  },
+  {
+    "name": "farmer",
+    "title": "Farmer",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Gardener_Male_01 (MIT)",
+    "triangles": 8686,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.21,
+      "run": 3.02,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "conical_hat",
+      "towel"
+    ],
+    "eye_height_m": 1.517,
+    "folder": "assets/characters/farmer",
+    "files": {
+      "farmer.glb": 4949556
+    }
+  },
+  {
+    "name": "ojol_rider",
+    "title": "Ojol rider",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 30032,
+    "motion": [
+      "idle",
+      "run",
+      "sit",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.24,
+      "run": 3.1,
+      "idle": 0.0,
+      "talk": 0.01,
+      "sit": 0
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "helmet_visor_worn",
+      "ojol_helmet_worn"
+    ],
+    "eye_height_m": 1.558,
+    "folder": "assets/characters/ojol_rider",
+    "files": {
+      "ojol_rider.glb": 6051456,
+      "ojol_rider_no_jacket.glb": 5963100
+    }
+  },
+  {
+    "name": "shopkeeper",
+    "title": "Shopkeeper",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_14 (MIT)",
+    "triangles": 12188,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.26,
+      "run": 3.14,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "apron",
+      "pocket",
+      "waist_strap",
+      "neck_strap"
+    ],
+    "eye_height_m": 1.456,
+    "folder": "assets/characters/shopkeeper",
+    "files": {
+      "shopkeeper.glb": 5643416
+    }
+  },
+  {
+    "name": "ojol_jacket_bomber",
+    "title": "Ojol jacket, green bomber",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_bomber",
+    "files": {
+      "ojol_jacket_bomber.glb": 2593436,
+      "ojol_jacket_bomber_lod1.glb": 1641032
+    }
+  },
+  {
+    "name": "ojol_jacket_chevron",
+    "title": "Ojol jacket, green chevron",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_chevron",
+    "files": {
+      "ojol_jacket_chevron.glb": 2557772,
+      "ojol_jacket_chevron_lod1.glb": 1605368
+    }
+  },
+  {
+    "name": "ojol_jacket_night",
+    "title": "Ojol jacket, black with white trim",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_night",
+    "files": {
+      "ojol_jacket_night.glb": 2568352,
+      "ojol_jacket_night_lod1.glb": 1615948
+    }
+  },
+  {
+    "name": "ojol_jacket_panel",
+    "title": "Ojol jacket, black with green panels",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_panel",
+    "files": {
+      "ojol_jacket_panel.glb": 2631004,
+      "ojol_jacket_panel_lod1.glb": 1678600
+    }
+  },
+  {
+    "name": "ojol_jacket_windbreaker",
+    "title": "Ojol jacket, windbreaker",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_windbreaker",
+    "files": {
+      "ojol_jacket_windbreaker.glb": 2466732,
+      "ojol_jacket_windbreaker_lod1.glb": 1514332
+    }
+  },
+  {
+    "name": "delivery_bag",
+    "title": "Food delivery bag",
+    "category": "gear",
+    "style": "fabric delivery box, unbranded",
+    "size_m": {
+      "length": 0.495,
+      "width": 0.452,
+      "height": 0.478
+    },
+    "triangles": 9500,
+    "parts": [
+      "delivery_bag"
+    ],
+    "material": [
+      "fabric_colored",
+      "plastic",
+      "reflective",
+      "steel"
+    ],
+    "triangles_lod1": 3324,
+    "triangles_lod2": 1132,
+    "folder": "assets/gear/delivery_bag",
+    "files": {
+      "delivery_bag.glb": 272480,
+      "delivery_bag_lod1.glb": 126868,
+      "delivery_bag_lod2.glb": 53100
+    }
+  },
+  {
+    "name": "ojol_helmet",
+    "title": "Ojol helmet",
+    "category": "gear",
+    "style": "open-face helmet, unbranded",
+    "size_m": {
+      "length": 0.299,
+      "width": 0.29,
+      "height": 0.355
+    },
+    "triangles": 23300,
+    "parts": [
+      "ojol_helmet",
+      "helmet_visor"
+    ],
+    "material": [
+      "glass_clear",
+      "paint",
+      "plastic",
+      "plastic_smooth",
+      "reflective",
+      "seat"
+    ],
+    "triangles_lod1": 8038,
+    "triangles_lod2": 2754,
+    "folder": "assets/gear/ojol_helmet",
+    "files": {
+      "ojol_helmet.glb": 1034548,
+      "ojol_helmet_lod1.glb": 249944,
+      "ojol_helmet_lod2.glb": 105108
+    }
+  },
+  {
+    "name": "hair_bob",
+    "title": "Chin-length bob, side part",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 35968,
+    "hair_cards": 1124,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 17984,
+    "folder": "assets/hair/hair_bob",
+    "files": {
+      "hair_bob.glb": 2258180,
+      "hair_bob_lod1.glb": 1538816
+    }
+  },
+  {
+    "name": "hair_bowl",
+    "title": "Bowl cut",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 12800,
+    "hair_cards": 640,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6400,
+    "folder": "assets/hair/hair_bowl",
+    "files": {
+      "hair_bowl.glb": 1346816,
+      "hair_bowl_lod1.glb": 1083128
+    }
+  },
+  {
+    "name": "hair_brush_up",
+    "title": "Short brush-up with a fade",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 20000,
+    "hair_cards": 1000,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 10000,
+    "folder": "assets/hair/hair_brush_up",
+    "files": {
+      "hair_brush_up.glb": 1643468,
+      "hair_brush_up_lod1.glb": 1231464
+    }
+  },
+  {
+    "name": "hair_curly_fringe",
+    "title": "Curly fringe",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 12800,
+    "hair_cards": 640,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6400,
+    "folder": "assets/hair/hair_curly_fringe",
+    "files": {
+      "hair_curly_fringe.glb": 1478860,
+      "hair_curly_fringe_lod1.glb": 1215172
+    }
+  },
+  {
+    "name": "hair_curtain",
+    "title": "Centre-part curtain hair",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 13460,
+    "hair_cards": 673,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6740,
+    "folder": "assets/hair/hair_curtain",
+    "files": {
+      "hair_curtain.glb": 1374016,
+      "hair_curtain_lod1.glb": 1097144
+    }
+  },
+  {
+    "name": "hair_long_bangs",
+    "title": "Long straight with bangs",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 36320,
+    "hair_cards": 1135,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 18176,
+    "folder": "assets/hair/hair_long_bangs",
+    "files": {
+      "hair_long_bangs.glb": 2272272,
+      "hair_long_bangs_lod1.glb": 1546508
+    }
+  },
+  {
+    "name": "hair_long_straight",
+    "title": "Long straight, centre part",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 35968,
+    "hair_cards": 1124,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 17984,
+    "folder": "assets/hair/hair_long_straight",
+    "files": {
+      "hair_long_straight.glb": 2258200,
+      "hair_long_straight_lod1.glb": 1538836
+    }
+  },
+  {
+    "name": "hair_ponytail",
+    "title": "Ponytail",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 37440,
+    "hair_cards": 1160,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 18880,
+    "folder": "assets/hair/hair_ponytail",
+    "files": {
+      "hair_ponytail.glb": 2310888,
+      "hair_ponytail_lod1.glb": 1568484
+    }
+  },
+  {
+    "name": "hair_side_swept",
+    "title": "Side-swept undercut",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 11200,
+    "hair_cards": 560,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 5600,
+    "folder": "assets/hair/hair_side_swept",
+    "files": {
+      "hair_side_swept.glb": 1280908,
+      "hair_side_swept_lod1.glb": 1050180
+    }
+  },
+  {
+    "name": "hair_textured_fringe",
+    "title": "Textured fringe with tapered sides",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 12400,
+    "hair_cards": 620,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6200,
+    "folder": "assets/hair/hair_textured_fringe",
+    "files": {
+      "hair_textured_fringe.glb": 1330356,
+      "hair_textured_fringe_lod1.glb": 1074912
+    }
+  },
+  {
+    "name": "hair_wavy_long",
+    "title": "Long loose waves, side part",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 36096,
+    "hair_cards": 1128,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 18048,
+    "folder": "assets/hair/hair_wavy_long",
+    "files": {
+      "hair_wavy_long.glb": 2395340,
+      "hair_wavy_long_lod1.glb": 1673412
+    }
+  },
+  {
+    "name": "head_man_01",
+    "title": "Man, Southeast Asian, 20s",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_01",
+    "files": {
+      "head_man_01.glb": 6480148,
+      "head_man_01_lod1.glb": 1725760
+    }
+  },
+  {
+    "name": "head_man_02",
+    "title": "Man, East Asian, 20s",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_02",
+    "files": {
+      "head_man_02.glb": 6591676,
+      "head_man_02_lod1.glb": 1862664
+    }
+  },
+  {
+    "name": "head_man_03",
+    "title": "Man, South Asian, 30s, bearded",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_03",
+    "files": {
+      "head_man_03.glb": 6443700,
+      "head_man_03_lod1.glb": 1704684
+    }
+  },
+  {
+    "name": "head_man_04",
+    "title": "Man, Southeast Asian, 60s",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_04",
+    "files": {
+      "head_man_04.glb": 6769968,
+      "head_man_04_lod1.glb": 2033856
+    }
+  },
+  {
+    "name": "head_woman_01",
+    "title": "Woman, Southeast Asian, 20s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_01",
+    "files": {
+      "head_woman_01.glb": 7389700,
+      "head_woman_01_lod1.glb": 2230340
+    }
+  },
+  {
+    "name": "head_woman_02",
+    "title": "Woman, East Asian, 20s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_02",
+    "files": {
+      "head_woman_02.glb": 7439796,
+      "head_woman_02_lod1.glb": 2287044
+    }
+  },
+  {
+    "name": "head_woman_03",
+    "title": "Woman, South Asian, 30s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_03",
+    "files": {
+      "head_woman_03.glb": 7317716,
+      "head_woman_03_lod1.glb": 2146912
+    }
+  },
+  {
+    "name": "head_woman_04",
+    "title": "Woman, Southeast Asian, 60s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_04",
+    "files": {
+      "head_woman_04.glb": 7613408,
+      "head_woman_04_lod1.glb": 2473688
+    }
+  },
+  {
+    "name": "aeon_mall_bsd",
+    "title": "AEON Mall BSD City, Tangerang",
+    "style": "regional shopping mall opened in 2015",
+    "location": {
+      "lat": -6.304398,
+      "lon": 106.643502,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 1328,
+    "triangles_lod1": 2116,
+    "triangles": 3624,
+    "size_m": {
+      "length": 233.6,
+      "width": 286.68,
+      "height": 30.0
+    },
+    "parts": [
+      "mall",
+      "entrance",
+      "sign",
+      "roof_gear"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "glass_blue",
+      "paint_white",
+      "roof_slab",
+      "sign_magenta",
+      "steel_white"
+    ],
+    "folder": "assets/landmarks/aeon_mall_bsd",
+    "files": {
+      "aeon_mall_bsd.glb": 352184,
+      "aeon_mall_bsd_lod1.glb": 243692,
+      "aeon_mall_bsd_lod2.glb": 180084
+    }
+  },
+  {
+    "name": "ampera_bridge",
+    "title": "Ampera Bridge, Palembang",
+    "style": "1965 vertical-lift bridge, now fixed",
+    "location": {
+      "lat": -2.992024,
+      "lon": 104.763715,
+      "heading_deg": 146.1
+    },
+    "category": "landmarks",
+    "triangles_lod2": 2220,
+    "triangles_lod1": 14548,
+    "triangles": 35924,
+    "size_m": {
+      "length": 768.0,
+      "width": 27.0,
+      "height": 62.9
+    },
+    "parts": [
+      "deck",
+      "piers",
+      "street_lights",
+      "towers"
+    ],
+    "material": [
+      "asphalt",
+      "bronze",
+      "concrete",
+      "line_white",
+      "paint_red",
+      "paint_teal",
+      "paving_red",
+      "recess",
+      "steel",
+      "steel_bright",
+      "window_glass"
+    ],
+    "folder": "assets/landmarks/ampera_bridge",
+    "files": {
+      "ampera_bridge.glb": 2571764,
+      "ampera_bridge_lod1.glb": 1090644,
+      "ampera_bridge_lod2.glb": 231692
+    }
+  },
+  {
+    "name": "gbk_stadium",
+    "title": "Gelora Bung Karno main stadium, Jakarta",
+    "style": "1962 stadium with a steel ring roof, renovated for the 2018 Asian Games",
+    "location": {
+      "lat": -6.218578,
+      "lon": 106.802607,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 2670,
+    "triangles_lod1": 11368,
+    "triangles": 36592,
+    "size_m": {
+      "length": 319.95,
+      "width": 268.29,
+      "height": 33.2
+    },
+    "parts": [
+      "field",
+      "stands",
+      "frame",
+      "ring_roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "glass_blue",
+      "grass_pitch",
+      "line_white",
+      "paint_white",
+      "roof_sheet",
+      "seat_red",
+      "seat_white",
+      "sign_white",
+      "steel_dark",
+      "steel_white",
+      "track_red"
+    ],
+    "folder": "assets/landmarks/gbk_stadium",
+    "files": {
+      "gbk_stadium.glb": 2650864,
+      "gbk_stadium_lod1.glb": 929768,
+      "gbk_stadium_lod2.glb": 329608
+    }
+  },
+  {
+    "name": "gedung_sate",
+    "title": "Gedung Sate, Bandung",
+    "style": "1920s Indies architecture, seat of the West Java government",
+    "location": {
+      "lat": -6.902491,
+      "lon": 107.618775,
+      "heading_deg": 358.8
+    },
+    "category": "landmarks",
+    "triangles_lod2": 3574,
+    "triangles_lod1": 9222,
+    "triangles": 38734,
+    "size_m": {
+      "length": 87.6,
+      "width": 115.6,
+      "height": 46.4
+    },
+    "parts": [
+      "main_block",
+      "upper_floor",
+      "roofs",
+      "rear_hall",
+      "porch",
+      "tower",
+      "pavilion",
+      "pinnacle"
+    ],
+    "material": [
+      "bronze",
+      "plaster_white",
+      "recess",
+      "shingles",
+      "stone_dark",
+      "window_glass",
+      "wood_dark"
+    ],
+    "folder": "assets/landmarks/gedung_sate",
+    "files": {
+      "gedung_sate.glb": 2723012,
+      "gedung_sate_lod1.glb": 712456,
+      "gedung_sate_lod2.glb": 327360
+    }
+  },
+  {
+    "name": "istiqlal_mosque",
+    "title": "Istiqlal Mosque, Jakarta",
+    "style": "1978 modernist mosque, marble and stainless steel",
+    "location": {
+      "lat": -6.169794,
+      "lon": 106.830904,
+      "heading_deg": 202.6
+    },
+    "category": "landmarks",
+    "triangles_lod2": 1643,
+    "triangles_lod1": 14604,
+    "triangles": 36266,
+    "size_m": {
+      "length": 194.41,
+      "width": 207.77,
+      "height": 96.66
+    },
+    "parts": [
+      "prayer_hall",
+      "main_dome",
+      "link",
+      "entrance_block",
+      "small_dome",
+      "court",
+      "arcades",
+      "minaret"
+    ],
+    "material": [
+      "bronze",
+      "concrete",
+      "dome_white",
+      "gold_leaf",
+      "marble_white",
+      "paving_grey",
+      "paving_red",
+      "roof_slab",
+      "screen_dark",
+      "steel_bright"
+    ],
+    "folder": "assets/landmarks/istiqlal_mosque",
+    "files": {
+      "istiqlal_mosque.glb": 2665712,
+      "istiqlal_mosque_lod1.glb": 1161824,
+      "istiqlal_mosque_lod2.glb": 258164
+    }
+  },
+  {
+    "name": "monas",
+    "title": "National Monument (Monas), Jakarta",
+    "style": "1975 monument, marble obelisk with a gilded flame",
+    "location": {
+      "lat": -6.175404,
+      "lon": 106.827166,
+      "heading_deg": 181.2
+    },
+    "category": "landmarks",
+    "triangles_lod2": 656,
+    "triangles_lod1": 2130,
+    "triangles": 10422,
+    "size_m": {
+      "length": 91.0,
+      "width": 91.0,
+      "height": 132.0
+    },
+    "parts": [
+      "terrace",
+      "cup",
+      "obelisk",
+      "observation_deck",
+      "flame"
+    ],
+    "material": [
+      "bronze",
+      "gold_leaf",
+      "marble_blocks",
+      "marble_white",
+      "recess",
+      "steel_bright",
+      "window_glass",
+      "wood_dark"
+    ],
+    "folder": "assets/landmarks/monas",
+    "files": {
+      "monas.glb": 788812,
+      "monas_lod1.glb": 208468,
+      "monas_lod2.glb": 105816
+    }
+  },
+  {
+    "name": "pondok_indah_mall",
+    "title": "Pondok Indah Mall 1, 2, and 3, Jakarta",
+    "style": "shopping district with skywalks and office towers",
+    "location": {
+      "lat": -6.2648,
+      "lon": 106.7831,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 8279,
+    "triangles_lod1": 18633,
+    "triangles": 29249,
+    "size_m": {
+      "length": 674.17,
+      "width": 441.14,
+      "height": 121.0
+    },
+    "parts": [
+      "mall_1",
+      "sign",
+      "mall_2",
+      "street_gallery",
+      "mall_3",
+      "skywalks",
+      "offices"
+    ],
+    "material": [
+      "cladding_brown",
+      "cladding_grey",
+      "cladding_light",
+      "concrete",
+      "glass_blue",
+      "hedge",
+      "paint_white",
+      "paint_yellow",
+      "roof_slab",
+      "seat_red",
+      "sign_blue",
+      "sign_white",
+      "steel_dark",
+      "steel_white",
+      "wood_warm"
+    ],
+    "folder": "assets/landmarks/pondok_indah_mall",
+    "files": {
+      "pondok_indah_mall.glb": 2017296,
+      "pondok_indah_mall_lod1.glb": 1277552,
+      "pondok_indah_mall_lod2.glb": 670944
+    }
+  },
+  {
+    "name": "the_breeze_bsd",
+    "title": "The Breeze, BSD City, Tangerang",
+    "style": "open-air lakeside mall; facades are an approximation",
+    "location": {
+      "lat": -6.3013,
+      "lon": 106.6535,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 3337,
+    "triangles_lod1": 8837,
+    "triangles": 39337,
+    "size_m": {
+      "length": 358.66,
+      "width": 432.38,
+      "height": 32.0
+    },
+    "parts": [
+      "pavilion_1",
+      "pavilion_2",
+      "pavilion_3",
+      "pavilion_4",
+      "pavilion_5",
+      "pavilion_6",
+      "pavilion_7",
+      "pavilion_8",
+      "pavilion_9",
+      "pavilion_10",
+      "pavilion_11",
+      "pavilion_12",
+      "pavilion_13",
+      "pavilion_14",
+      "pavilion_15",
+      "pavilion_16",
+      "pavilion_17",
+      "pavilion_18",
+      "pavilion_19",
+      "pavilion_20",
+      "pavilion_21",
+      "pavilion_22",
+      "pavilion_23",
+      "pavilion_24",
+      "pavilion_25",
+      "pavilion_26"
+    ],
+    "material": [
+      "cladding_grey",
+      "glass_blue",
+      "paint_white",
+      "roof_slab",
+      "steel_white",
+      "wood_warm"
+    ],
+    "folder": "assets/landmarks/the_breeze_bsd",
+    "files": {
+      "the_breeze_bsd.glb": 2884744,
+      "the_breeze_bsd_lod1.glb": 748992,
+      "the_breeze_bsd_lod2.glb": 357020
+    }
+  },
+  {
+    "name": "bamboo_clump",
+    "category": "nature",
+    "title": "Bamboo clump",
+    "size_m": {
+      "length": 7.59,
+      "width": 6.95,
+      "height": 9.24
+    },
+    "triangles": 41480,
+    "triangles_lod1": 2880,
+    "triangles_lod2": 812,
+    "parts": [
+      "bamboo_clump"
+    ],
+    "material": [
+      "bamboo_green",
+      "leaf_bamboo"
+    ],
+    "folder": "assets/nature/bamboo_clump",
+    "files": {
+      "bamboo_clump.glb": 1273464,
+      "bamboo_clump_lod1.glb": 307764,
+      "bamboo_clump_lod2.glb": 221232
+    }
+  },
+  {
+    "name": "banana_plant",
+    "category": "nature",
+    "title": "Banana plants",
+    "size_m": {
+      "length": 4.35,
+      "width": 4.71,
+      "height": 4.85
+    },
+    "triangles": 11044,
+    "triangles_lod1": 5156,
+    "triangles_lod2": 1556,
+    "parts": [
+      "banana_plant"
+    ],
+    "material": [
+      "banana_stem",
+      "leaf_banana",
+      "banana_fruit",
+      "banana_flower"
+    ],
+    "folder": "assets/nature/banana_plant",
+    "files": {
+      "banana_plant.glb": 910016,
+      "banana_plant_lod1.glb": 605172,
+      "banana_plant_lod2.glb": 429432
+    }
+  },
+  {
+    "name": "boulders",
+    "category": "nature",
+    "title": "Boulders",
+    "size_m": {
+      "length": 2.32,
+      "width": 3.81,
+      "height": 1.31
+    },
+    "triangles": 30720,
+    "triangles_lod1": 1920,
+    "triangles_lod2": 480,
+    "parts": [
+      "boulders"
+    ],
+    "material": [
+      "rock"
+    ],
+    "folder": "assets/nature/boulders",
+    "files": {
+      "boulders.glb": 2060592,
+      "boulders_lod1.glb": 1261444,
+      "boulders_lod2.glb": 1222176
+    }
+  },
+  {
+    "name": "coconut_palm",
+    "category": "nature",
+    "title": "Coconut palm",
+    "size_m": {
+      "length": 6.9,
+      "width": 6.81,
+      "height": 11.51
+    },
+    "triangles": 13108,
+    "triangles_lod1": 6260,
+    "triangles_lod2": 3264,
+    "parts": [
+      "coconut_palm"
+    ],
+    "material": [
+      "palm_bark",
+      "banana_stem",
+      "leaf_palm",
+      "coconut"
+    ],
+    "folder": "assets/nature/coconut_palm",
+    "files": {
+      "coconut_palm.glb": 1655764,
+      "coconut_palm_lod1.glb": 1312556,
+      "coconut_palm_lod2.glb": 1123876
+    }
+  },
+  {
+    "name": "grass_clump",
+    "category": "nature",
+    "title": "Tall grass",
+    "size_m": {
+      "length": 1.37,
+      "width": 1.2,
+      "height": 0.75
+    },
+    "triangles": 2080,
+    "triangles_lod1": 780,
+    "triangles_lod2": 224,
+    "parts": [
+      "grass_clump"
+    ],
+    "material": [
+      "leaf_grass"
+    ],
+    "folder": "assets/nature/grass_clump",
+    "files": {
+      "grass_clump.glb": 101024,
+      "grass_clump_lod1.glb": 43304,
+      "grass_clump_lod2.glb": 17432
+    }
+  },
+  {
+    "name": "mango_tree",
+    "category": "nature",
+    "title": "Mango tree",
+    "size_m": {
+      "length": 7.55,
+      "width": 6.98,
+      "height": 7.07
+    },
+    "triangles": 13812,
+    "triangles_lod1": 5044,
+    "triangles_lod2": 2604,
+    "parts": [
+      "mango_tree"
+    ],
+    "material": [
+      "bark",
+      "leaf_round"
+    ],
+    "folder": "assets/nature/mango_tree",
+    "files": {
+      "mango_tree.glb": 1751172,
+      "mango_tree_lod1.glb": 1440924,
+      "mango_tree_lod2.glb": 1367724
+    }
+  },
+  {
+    "name": "rain_tree",
+    "category": "nature",
+    "title": "Rain tree",
+    "size_m": {
+      "length": 12.47,
+      "width": 11.69,
+      "height": 8.97
+    },
+    "triangles": 13812,
+    "triangles_lod1": 5044,
+    "triangles_lod2": 2604,
+    "parts": [
+      "rain_tree"
+    ],
+    "material": [
+      "bark",
+      "leaf_fine"
+    ],
+    "folder": "assets/nature/rain_tree",
+    "files": {
+      "rain_tree.glb": 1785004,
+      "rain_tree_lod1.glb": 1474764,
+      "rain_tree_lod2.glb": 1401560
+    }
+  },
+  {
+    "name": "rice_plants",
+    "category": "nature",
+    "title": "Rice plants",
+    "size_m": {
+      "length": 1.77,
+      "width": 1.72,
+      "height": 0.98
+    },
+    "triangles": 300,
+    "triangles_lod1": 200,
+    "triangles_lod2": 72,
+    "parts": [
+      "rice_plants"
+    ],
+    "material": [
+      "rice_ripe"
+    ],
+    "folder": "assets/nature/rice_plants",
+    "files": {
+      "rice_plants.glb": 197436,
+      "rice_plants_lod1.glb": 190432,
+      "rice_plants_lod2.glb": 181472
+    }
+  },
+  {
+    "name": "rice_terrace",
+    "category": "nature",
+    "title": "Rice terrace",
+    "size_m": {
+      "length": 18.58,
+      "width": 24.56,
+      "height": 7.08
+    },
+    "triangles": 63378,
+    "triangles_lod1": 22896,
+    "triangles_lod2": 8428,
+    "parts": [
+      "rice_terrace"
+    ],
+    "material": [
+      "mud",
+      "grass_ground",
+      "rice_green",
+      "rice_ripe",
+      "water"
+    ],
+    "folder": "assets/nature/rice_terrace",
+    "files": {
+      "rice_terrace.glb": 4766408,
+      "rice_terrace_lod1.glb": 3344812,
+      "rice_terrace_lod2.glb": 2685184
+    }
+  },
+  {
+    "name": "volcano",
+    "category": "nature",
+    "title": "Volcano (background)",
+    "size_m": {
+      "length": 2000.0,
+      "width": 2000.0,
+      "height": 521.85
+    },
+    "triangles": 44000,
+    "triangles_lod1": 11000,
+    "triangles_lod2": 2496,
+    "parts": [
+      "volcano"
+    ],
+    "material": [
+      "volcano_skin"
+    ],
+    "folder": "assets/nature/volcano",
+    "files": {
+      "volcano.glb": 1234280,
+      "volcano_lod1.glb": 503308,
+      "volcano_lod2.glb": 313628
+    }
+  },
+  {
+    "name": "chili_sauce",
+    "category": "products",
+    "title": "Chilli sauce bottle",
+    "brand": "Garunga",
+    "size_m": {
+      "length": 0.063,
+      "width": 0.063,
+      "height": 0.2
+    },
+    "triangles": 1048,
+    "triangles_lod1": 524,
+    "triangles_lod2": 276,
+    "parts": [
+      "chili_sauce"
+    ],
+    "material": [
+      "chili",
+      "chili_label",
+      "cap_green"
+    ],
+    "folder": "assets/products/chili_sauce",
+    "files": {
+      "chili_sauce.glb": 99824,
+      "chili_sauce_lod1.glb": 86052,
+      "chili_sauce_lod2.glb": 79504
+    }
+  },
+  {
+    "name": "coffee_sachets",
+    "category": "products",
+    "title": "Strip of coffee sachets",
+    "brand": "Larung",
+    "size_m": {
+      "length": 0.011,
+      "width": 0.186,
+      "height": 0.222
+    },
+    "triangles": 4000,
+    "triangles_lod1": 1000,
+    "triangles_lod2": 360,
+    "parts": [
+      "coffee_sachets"
+    ],
+    "material": [
+      "coffee_label"
+    ],
+    "folder": "assets/products/coffee_sachets",
+    "files": {
+      "coffee_sachets.glb": 124860,
+      "coffee_sachets_lod1.glb": 52448,
+      "coffee_sachets_lod2.glb": 35812
+    }
+  },
+  {
+    "name": "condensed_milk",
+    "category": "products",
+    "title": "Condensed milk can",
+    "brand": "Lembaya",
+    "size_m": {
+      "length": 0.077,
+      "width": 0.077,
+      "height": 0.08
+    },
+    "triangles": 822,
+    "triangles_lod1": 338,
+    "triangles_lod2": 108,
+    "parts": [
+      "condensed_milk"
+    ],
+    "material": [
+      "milk_label",
+      "tin"
+    ],
+    "folder": "assets/products/condensed_milk",
+    "files": {
+      "condensed_milk.glb": 112424,
+      "condensed_milk_lod1.glb": 98284,
+      "condensed_milk_lod2.glb": 91668
+    }
+  },
+  {
+    "name": "energy_drink",
+    "category": "products",
+    "title": "Energy drink bottle",
+    "brand": "Toraxa",
+    "size_m": {
+      "length": 0.052,
+      "width": 0.052,
+      "height": 0.133
+    },
+    "triangles": 786,
+    "triangles_lod1": 392,
+    "triangles_lod2": 204,
+    "parts": [
+      "energy_drink"
+    ],
+    "material": [
+      "amber_glass",
+      "energy_label",
+      "cap_gold"
+    ],
+    "folder": "assets/products/energy_drink",
+    "files": {
+      "energy_drink.glb": 107768,
+      "energy_drink_lod1.glb": 96748,
+      "energy_drink_lod2.glb": 91520
+    }
+  },
+  {
+    "name": "fish_sauce",
+    "category": "products",
+    "title": "Fish sauce bottle",
+    "brand": "Vịnh Ngà",
+    "size_m": {
+      "length": 0.067,
+      "width": 0.067,
+      "height": 0.256
+    },
+    "triangles": 994,
+    "triangles_lod1": 496,
+    "triangles_lod2": 256,
+    "parts": [
+      "fish_sauce"
+    ],
+    "material": [
+      "fish_amber",
+      "fish_label",
+      "cap_red"
+    ],
+    "folder": "assets/products/fish_sauce",
+    "files": {
+      "fish_sauce.glb": 99352,
+      "fish_sauce_lod1.glb": 85920,
+      "fish_sauce_lod2.glb": 79484
+    }
+  },
+  {
+    "name": "gas_cylinder",
+    "category": "products",
+    "title": "3 kg cooking gas cylinder",
+    "brand": "Baranaga",
+    "size_m": {
+      "length": 0.265,
+      "width": 0.265,
+      "height": 0.315
+    },
+    "triangles": 1968,
+    "triangles_lod1": 872,
+    "triangles_lod2": 408,
+    "parts": [
+      "gas_cylinder"
+    ],
+    "material": [
+      "gas_green",
+      "gas_label",
+      "brass",
+      "rubber_black"
+    ],
+    "folder": "assets/products/gas_cylinder",
+    "files": {
+      "gas_cylinder.glb": 83436,
+      "gas_cylinder_lod1.glb": 53260,
+      "gas_cylinder_lod2.glb": 39848
+    }
+  },
+  {
+    "name": "instant_noodle_cup",
+    "category": "products",
+    "title": "Instant noodle cup",
+    "brand": "Gorimba",
+    "size_m": {
+      "length": 0.101,
+      "width": 0.101,
+      "height": 0.105
+    },
+    "triangles": 502,
+    "triangles_lod1": 250,
+    "triangles_lod2": 108,
+    "parts": [
+      "instant_noodle_cup"
+    ],
+    "material": [
+      "cup_label",
+      "cap_white",
+      "lid_label"
+    ],
+    "folder": "assets/products/instant_noodle_cup",
+    "files": {
+      "instant_noodle_cup.glb": 120556,
+      "instant_noodle_cup_lod1.glb": 112896,
+      "instant_noodle_cup_lod2.glb": 108408
+    }
+  },
+  {
+    "name": "instant_noodle_pack",
+    "category": "products",
+    "title": "Instant noodle pack",
+    "brand": "Gorimba",
+    "size_m": {
+      "length": 0.034,
+      "width": 0.135,
+      "height": 0.094
+    },
+    "triangles": 784,
+    "triangles_lod1": 196,
+    "triangles_lod2": 36,
+    "parts": [
+      "instant_noodle_pack"
+    ],
+    "material": [
+      "noodle_label"
+    ],
+    "folder": "assets/products/instant_noodle_pack",
+    "files": {
+      "instant_noodle_pack.glb": 105988,
+      "instant_noodle_pack_lod1.glb": 92152,
+      "instant_noodle_pack_lod2.glb": 88116
+    }
+  },
+  {
+    "name": "store_shelf",
+    "category": "products",
+    "title": "Stocked shop shelf",
+    "brand": "mixed",
+    "size_m": {
+      "length": 0.395,
+      "width": 1.23,
+      "height": 1.6
+    },
+    "triangles": 28322,
+    "triangles_lod1": 13108,
+    "triangles_lod2": 144,
+    "parts": [
+      "store_shelf"
+    ],
+    "material": [
+      "shelf_white",
+      "kilato_coral",
+      "gas_green",
+      "gas_label",
+      "brass",
+      "rubber_black",
+      "water_blue",
+      "water_label",
+      "cap_white",
+      "chili",
+      "chili_label",
+      "cap_green",
+      "fish_amber",
+      "fish_label",
+      "cap_red",
+      "milk_label",
+      "tin",
+      "cup_label",
+      "lid_label",
+      "noodle_label",
+      "tea",
+      "tea_label",
+      "amber_glass",
+      "energy_label",
+      "cap_gold"
+    ],
+    "folder": "assets/products/store_shelf",
+    "files": {
+      "store_shelf.glb": 1437932,
+      "store_shelf_lod1.glb": 1035876,
+      "store_shelf_lod2.glb": 14216
+    }
+  },
+  {
+    "name": "tea_bottle",
+    "category": "products",
+    "title": "Jasmine tea bottle",
+    "brand": "Seluna",
+    "size_m": {
+      "length": 0.062,
+      "width": 0.062,
+      "height": 0.208
+    },
+    "triangles": 2026,
+    "triangles_lod1": 1012,
+    "triangles_lod2": 472,
+    "parts": [
+      "tea_bottle"
+    ],
+    "material": [
+      "tea",
+      "tea_label",
+      "cap_white",
+      "cap_green"
+    ],
+    "folder": "assets/products/tea_bottle",
+    "files": {
+      "tea_bottle.glb": 109204,
+      "tea_bottle_lod1.glb": 83964,
+      "tea_bottle_lod2.glb": 69432
+    }
+  },
+  {
+    "name": "water_gallon",
+    "category": "products",
+    "title": "19-litre water gallon",
+    "brand": "Tirtala",
+    "size_m": {
+      "length": 0.272,
+      "width": 0.272,
+      "height": 0.491
+    },
+    "triangles": 1946,
+    "triangles_lod1": 972,
+    "triangles_lod2": 494,
+    "parts": [
+      "water_gallon"
+    ],
+    "material": [
+      "water_blue",
+      "water_label",
+      "cap_white"
+    ],
+    "folder": "assets/products/water_gallon",
+    "files": {
+      "water_gallon.glb": 115748,
+      "water_gallon_lod1.glb": 91584,
+      "water_gallon_lod2.glb": 79788
+    }
+  },
+  {
+    "name": "pedestrian_bridge",
+    "title": "Pedestrian bridge (JPO)",
+    "style": "red steel truss over a city road",
+    "category": "street",
+    "triangles_lod2": 572,
+    "triangles_lod1": 1688,
+    "triangles": 5380,
+    "size_m": {
+      "length": 22.31,
+      "width": 35.6,
+      "height": 9.15
+    },
+    "parts": [
+      "deck",
+      "truss",
+      "roof",
+      "piers",
+      "stairs",
+      "sign"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "paint_green",
+      "paint_red",
+      "roof_sheet",
+      "sign_white",
+      "steel_white"
+    ],
+    "folder": "assets/street/pedestrian_bridge",
+    "files": {
+      "pedestrian_bridge.glb": 454392,
+      "pedestrian_bridge_lod1.glb": 206428,
+      "pedestrian_bridge_lod2.glb": 131148
+    }
+  },
+  {
+    "name": "traffic_light",
+    "title": "Traffic light with countdown timer",
+    "style": "Indonesian city junction",
+    "category": "street",
+    "triangles_lod2": 163,
+    "triangles_lod1": 346,
+    "triangles": 842,
+    "size_m": {
+      "length": 0.98,
+      "width": 5.74,
+      "height": 6.26
+    },
+    "parts": [
+      "pole",
+      "arm",
+      "signals",
+      "sign"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "lamp_amber",
+      "lamp_green",
+      "lamp_red",
+      "paint_yellow",
+      "steel_dark",
+      "steel_white"
+    ],
+    "folder": "assets/street/traffic_light",
+    "files": {
+      "traffic_light.glb": 101996,
+      "traffic_light_lod1.glb": 69796,
+      "traffic_light_lod2.glb": 56512
+    }
+  },
+  {
+    "name": "luxury_mpv",
+    "title": "Luxury MPV",
+    "category": "vehicles",
+    "style": "premium passenger van, unbranded",
+    "size_m": {
+      "length": 4.995,
+      "width": 2.239,
+      "height": 1.969
+    },
+    "triangles": 199882,
+    "parts": [
+      "bodywork",
+      "cabin",
+      "wheel_left_front",
+      "wheel_left_rear",
+      "wheel_right_front",
+      "wheel_right_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "brake_light_on",
+      "chrome",
+      "fabric",
+      "glass",
+      "glass_dark",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rubber",
+      "screen",
+      "seat_leather",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 69565,
+    "triangles_lod2": 23840,
+    "folder": "assets/vehicles/luxury_mpv",
+    "files": {
+      "luxury_mpv.glb": 6877932,
+      "luxury_mpv_lod1.glb": 2364912,
+      "luxury_mpv_lod2.glb": 1004604
+    }
+  },
+  {
+    "name": "maxi_scooter_elegant",
+    "title": "Maxi scooter, elegant",
+    "category": "vehicles",
+    "style": "160 cc class, unbranded",
+    "size_m": {
+      "length": 1.928,
+      "width": 0.821,
+      "height": 1.26
+    },
+    "triangles": 103170,
+    "parts": [
+      "bodywork",
+      "engine",
+      "steering",
+      "wheel_front",
+      "wheel_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "chrome",
+      "engine",
+      "glass",
+      "grey",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rim",
+      "rubber",
+      "screen",
+      "seat",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 35914,
+    "triangles_lod2": 12259,
+    "folder": "assets/vehicles/maxi_scooter_elegant",
+    "files": {
+      "maxi_scooter_elegant.glb": 3398628,
+      "maxi_scooter_elegant_lod1.glb": 1320240,
+      "maxi_scooter_elegant_lod2.glb": 532504
+    }
+  },
+  {
+    "name": "maxi_scooter_sport",
+    "title": "Maxi scooter, sport",
+    "category": "vehicles",
+    "style": "155 cc class, unbranded",
+    "size_m": {
+      "length": 1.921,
+      "width": 0.821,
+      "height": 1.26
+    },
+    "triangles": 98426,
+    "parts": [
+      "bodywork",
+      "engine",
+      "steering",
+      "wheel_front",
+      "wheel_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "brake_light_on",
+      "chrome",
+      "engine",
+      "glass",
+      "gold",
+      "grey",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "paint2",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rim",
+      "rubber",
+      "screen",
+      "seat",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 34282,
+    "triangles_lod2": 11704,
+    "folder": "assets/vehicles/maxi_scooter_sport",
+    "files": {
+      "maxi_scooter_sport.glb": 3233816,
+      "maxi_scooter_sport_lod1.glb": 1261232,
+      "maxi_scooter_sport_lod2.glb": 509040
+    }
+  },
+  {
+    "name": "underbone_motorcycle",
+    "title": "Underbone motorcycle",
+    "category": "vehicles",
+    "style": "125 cc class, unbranded",
+    "size_m": {
+      "length": 1.914,
+      "width": 0.745,
+      "height": 1.275
+    },
+    "triangles": 71810,
+    "parts": [
+      "bodywork",
+      "engine",
+      "steering",
+      "wheel_front",
+      "wheel_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "chrome",
+      "engine",
+      "glass_lamp",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "paint2",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rubber",
+      "screen",
+      "seat",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 25042,
+    "triangles_lod2": 8556,
+    "folder": "assets/vehicles/underbone_motorcycle",
+    "files": {
+      "underbone_motorcycle.glb": 2511820,
+      "underbone_motorcycle_lod1.glb": 949360,
+      "underbone_motorcycle_lod2.glb": 397192
+    }
+  }
+]
