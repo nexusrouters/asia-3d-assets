@@ -1,0 +1,103 @@
+# Asia 3D Assets
+
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, four Indonesian landmarks, and tropical nature. See everything in the [catalogue](CATALOG.md).
+
+![Village scene](docs/village.png)
+
+![Heads and hairstyles](docs/heads.png)
+
+![Ojol rider](assets/characters/ojol_rider/preview.png)
+
+- GLB files with PBR materials. Loading is tested in Godot 4.8; other tools that read glTF, such as Blender, Unity (with glTFast), and Unreal, should work but are untested.
+- Units are metres, assets face +Z, and the origin sits on the ground at the centre. The helmet's origin is at the chin line, so it is easy to place on a head.
+- Vehicles have separate wheels, and the motorbikes have separate steering.
+- Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
+- Landmarks are full size and come with `_lod1` and `_lod2` versions that are modelled separately, so walls stay straight.
+- Vehicles, gear, buildings, and nature include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
+
+## Layout
+
+```
+assets/
+  vehicles/       motorbikes and a van
+  characters/     rigged people
+  clothing/       jackets, on the same skeleton as the ojol rider
+  heads/          faces with neck, expressions, and a buzz-cut scalp
+  hair/           hairstyles that fit the heads
+  buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
+  nature/         trees, plants, rice fields, boulders, and a volcano
+  gear/           helmet and delivery bag
+  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, and Ampera Bridge
+  catalog.json    machine-readable list of every asset
+docs/             pictures for this page
+tools/            Blender scripts that build the assets, and the textures they use
+```
+
+Each asset folder holds the `.glb` files, preview images, and an `info.json`. "Ojol" is the Indonesian word for app-based motorbike taxis.
+
+## Heads and hair
+
+- Eight heads: four men and four women with Southeast Asian, East Asian, and South Asian features, from their 20s to their 60s. The labels describe the look of one character, not a whole population.
+- The people are fictional. Each face is a blend of several Microsoft Rocketbox faces, reshaped afterwards. No photo of a real person was copied.
+- Eleven hairstyles. The six men's styles fit every `head_man_*` and the five women's styles fit every `head_woman_*`.
+- Heads and hair share one origin (the head bone), so parent the hair to the head at zero offset. On a rigged head, use the `head` bone.
+- To recolour hair, change the base colour factor of the `hair` material.
+- Heads have 18 expressions and visemes as morph targets; `_lod1` keeps four of them.
+- Long styles hang straight down. On a full body, expect to adjust them around the shoulders.
+
+## Buildings and nature
+
+- Every asset is one mesh with a few materials, plus `_lod1` and `_lod2`. Small parts are left out of the lighter versions.
+- `shophouse` is exactly 4.5 m wide, so copies can stand side by side as a row.
+- To repaint walls, change the base colour factor of the `wall`, `wall_b`, or `wall_white` material.
+- Buildings are exteriors. The windows are opaque and there are no rooms inside.
+- `rice_plants` is a tuft field of about 1 m, meant to be repeated. `volcano` is 2 km wide and made for the horizon.
+- Leaves use alpha cutout. Turn on MSAA with alpha to coverage, or TAA, for smoother edges.
+- There are no collision shapes. Generate them in your engine.
+- The office tower facades follow the building styles of Buana, a 3D map by the same author.
+
+## Landmarks
+
+![Ampera Bridge](assets/landmarks/ampera_bridge/preview.png)
+
+| Asset | Size in metres (width x length x height) | Triangles, full / `_lod1` / `_lod2` |
+|---|---|---|
+| `monas` | 91 x 91 x 132 | 10,422 / 2,130 / 656 |
+| `gedung_sate` | 116 x 88 x 46 | 38,734 / 9,222 / 3,574 |
+| `istiqlal_mosque` | 208 x 194 x 97 | 36,266 / 14,604 / 1,643 |
+| `ampera_bridge` | 27 x 768 x 63 | 35,924 / 14,548 / 2,220 |
+
+- To put one on a map, use `location` in its `info.json`: latitude, longitude, and the compass bearing that the front (+Z) faces.
+- These are models made from published dimensions, map outlines, and photos, not surveys or scans. Small details and dimensions that are not published are estimates.
+- The Ampera Bridge origin is at water level. Its piers continue 4 m below that.
+
+## Swapping jackets
+
+Use `ojol_rider_no_jacket.glb` (rider without a jacket) and attach any `ojol_jacket_*` mesh to its skeleton. The bone names match. In Godot, move the jacket's `MeshInstance3D` under the rider's `Skeleton3D`.
+
+## Rebuilding
+
+Requires Blender 5.3.
+
+```
+tools/build.sh underbone_motorcycle                       # one asset
+LOGO=/path/logo.png tools/build.sh ojol_jacket_chevron    # jacket with your own logo
+```
+
+Characters and heads also need the raw Rocketbox and BVH files, passed as `SOURCES=/path`. Only use a logo you have the right to use.
+
+## Brands
+
+Shapes and colours follow styles that are common on Indonesian streets. The assets carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
+
+## License
+
+- **Assets** made in this project: [CC BY 4.0](LICENSE). Use, change, and sell them freely, as long as you give credit and say if you changed them.
+- **Scripts** in `tools/`: [MIT](tools/LICENSE).
+- **Third-party parts** keep their own terms: Microsoft Rocketbox (MIT), Poly Haven textures (CC0), and CMU motion capture. See [CREDITS.md](CREDITS.md).
+
+Example credit:
+
+> "Asia 3D Assets" by PandhuWibowo, https://github.com/PandhuWibowo/asia-3d-assets, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+If you use the characters, heads, or jackets, also include the notice in [LICENSE-Rocketbox.txt](LICENSE-Rocketbox.txt).
