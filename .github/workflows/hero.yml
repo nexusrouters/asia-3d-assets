@@ -1,0 +1,78 @@
+# Makes the hero version of assets, with textures up to 8K. Every asset gets its own machine, up to 17 at once.
+# Run it by hand: Actions > Make hero models > Run workflow, or  gh workflow run hero.yml -f assets="angkot becak"
+# The files wait here for five days. When the pictures are good, "Publish hero models" puts them on the release.
+# With -f only_look=true there are only pictures of the recipes, after a few minutes and without any textures or models.
+name: Make hero models
+run-name: "${{ inputs.only_look && 'Look at hero' || 'Hero' }}: ${{ inputs.assets }}"
+on:
+  workflow_dispatch:
+    inputs:
+      assets:
+        description: Names of the assets, separated by spaces
+        required: true
+      size:
+        description: Largest texture size in pixels
+        default: "8192"
+        type: choice
+        options: ["8192", "4096", "2048"]
+      only_look:
+        description: Only pictures, to judge the recipes
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: tools, filter: "blob:none" }
+      - id: names
+        env:
+          ASSETS: ${{ inputs.assets }}
+        run: python3 tools/hero/hero.py --check $ASSETS >> "$GITHUB_OUTPUT"
+      - id: kept
+        uses: actions/cache@v6
+        with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}", lookup-only: true }
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: python3 tools/farm/install.py /tmp/tools
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 17  # leaves machines for the gallery, which is published after every finished model
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: tools, filter: "blob:none" }
+      - name: Also fetch the normal model, for the comparison
+        env:
+          NAME: ${{ matrix.name }}
+        run: git sparse-checkout add "$(git ls-tree -r -d --name-only HEAD assets | grep "/$NAME$")"
+      - uses: actions/cache/restore@v6
+        with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}", fail-on-cache-miss: true }
+      - name: Pictures of the recipes
+        if: inputs.only_look
+        env:
+          NAME: ${{ matrix.name }}
+          BLENDER: /tmp/tools/blender/blender
+          LD_LIBRARY_PATH: /tmp/tools/lib
+        run: python3 tools/hero/hero.py "$NAME" --look --out out
+      - name: Shape, textures, and GLB files
+        if: ${{ !inputs.only_look }}
+        env:
+          NAME: ${{ matrix.name }}
+          SIZE: ${{ inputs.size }}
+          BLENDER: /tmp/tools/blender/blender
+          LD_LIBRARY_PATH: /tmp/tools/lib
+        run: python3 tools/hero/hero.py "$NAME" --size "$SIZE" --out out
+      - uses: actions/upload-artifact@v7
+        with: { name: "look-${{ matrix.name }}", path: "out/look/${{ matrix.name }}", retention-days: 5 }
+      - if: ${{ !inputs.only_look }}
+        uses: actions/upload-artifact@v7
+        with: { name: "hero-${{ matrix.name }}", path: "out/*.glb", compression-level: 0, retention-days: 5 }
