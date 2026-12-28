@@ -25,7 +25,7 @@ jobs:
           ASSETS: ${{ inputs.assets }}
           RUN: ${{ inputs.run }}
         run: |
-          gh release view hero > /dev/null 2>&1 || gh release create hero --title "Hero models, 8K to 1K" --notes "Close-up versions of the assets, with rounder shapes and textures in 8K, 4K, 2K, and 1K. Pick a size in the [gallery](https://fudone.github.io/asia-3d-assets/) or on the [wiki](https://github.com/FudOne/asia-3d-assets/wiki/Hero-models). License: CC BY 4.0." --latest=false || gh release view hero > /dev/null
+          gh release view hero > /dev/null 2>&1 || gh release create hero --title "Hero models, 8K to 1K" --notes "Close-up versions of the assets, with rounder shapes and textures in 8K, 4K, 2K, and 1K. Pick a size in the [gallery](https://nexusrouters.github.io/blender-3d-assets/) or on the [wiki](https://github.com/nexusrouters/blender-3d-assets/wiki/Hero-models). License: CC BY 4.0." --latest=false || gh release view hero > /dev/null
           for name in $ASSETS; do
             gh run download "$RUN" --name "hero-$name" --dir "out/$name"
             ls -lh "out/$name"; gh release upload hero "out/$name"/*.glb --clobber; rm -r "out/$name"

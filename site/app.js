@@ -120,4 +120,4 @@ addEventListener('keydown', e => { if (e.key === '/' && !$('viewer').open && !/I
 theme($('theme'))
 street().catch(console.error)
 try { data = await assets(); $('count').textContent = `${count(data.assets.length)} free`; $('only-row').hidden = !data.assets.some(a => a.hero); draw(); route() }
-catch (e) { console.error(e); $('list').replaceChildren(make('p', { className: 'state' }, 'The asset list did not load. Reload the page, or open the ', make('a', { href: 'https://github.com/FudOne/asia-3d-assets/blob/main/CATALOG.md', textContent: 'catalogue on GitHub' }), '.')) }
+catch (e) { console.error(e); $('list').replaceChildren(make('p', { className: 'state' }, 'The asset list did not load. Reload the page, or open the ', make('a', { href: 'https://github.com/nexusrouters/blender-3d-assets/blob/main/CATALOG.md', textContent: 'catalogue on GitHub' }), '.')) }

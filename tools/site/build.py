@@ -8,7 +8,7 @@ from statistics import median
 from check import offered
 import play
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-REPO = os.environ.get("GITHUB_REPOSITORY", "FudOne/asia-3d-assets"); OWNER, NAME = REPO.split("/")
+REPO = os.environ.get("GITHUB_REPOSITORY", "nexusrouters/blender-3d-assets"); OWNER, NAME = REPO.split("/")
 SIZES = "8k", "4k", "2k", "1k"  # textures of the hero models; HERO holds their light copies for the 3D view, from the release
 HERO = pathlib.Path(os.environ.get("HERO", ROOT / "dist/hero-web")); HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
 # Order of the categories in the gallery and the wiki; new folders follow after these.
