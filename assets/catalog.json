@@ -195,18 +195,6 @@
       "closed_kiosk.glb": 1140412,
       "closed_kiosk_lod1.glb": 1109760,
       "closed_kiosk_lod2.glb": 1073284
-    },
-    "hero": {
-      "triangles": 86026,
-      "release": "hero",
-      "files": {
-        "8k": 122977356,
-        "4k": 47793412,
-        "2k": 22860748,
-        "1k": 15454572
-      },
-      "web": 2882712,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/closed_kiosk_hero_{size}.glb"
     }
   },
   {
@@ -298,18 +286,6 @@
       "cluster_house.glb": 210192,
       "cluster_house_lod1.glb": 200916,
       "cluster_house_lod2.glb": 199500
-    },
-    "hero": {
-      "triangles": 60754,
-      "release": "hero",
-      "files": {
-        "8k": 273597852,
-        "4k": 93377728,
-        "2k": 30522764,
-        "1k": 12009972
-      },
-      "web": 4410508,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/cluster_house_hero_{size}.glb"
     }
   },
   {
@@ -349,18 +325,6 @@
       "coffee_kiosk.glb": 1307712,
       "coffee_kiosk_lod1.glb": 1257704,
       "coffee_kiosk_lod2.glb": 1140464
-    },
-    "hero": {
-      "triangles": 41330,
-      "release": "hero",
-      "files": {
-        "8k": 124811356,
-        "4k": 43144324,
-        "2k": 16289780,
-        "1k": 8592792
-      },
-      "web": 2198388,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/coffee_kiosk_hero_{size}.glb"
     }
   },
   {
@@ -403,18 +367,6 @@
       "coffee_shop_corner.glb": 241932,
       "coffee_shop_corner_lod1.glb": 223768,
       "coffee_shop_corner_lod2.glb": 124532
-    },
-    "hero": {
-      "triangles": 55022,
-      "release": "hero",
-      "files": {
-        "8k": 172657328,
-        "4k": 59688952,
-        "2k": 21301628,
-        "1k": 10195960
-      },
-      "web": 2438904,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/coffee_shop_corner_hero_{size}.glb"
     }
   },
   {
@@ -460,18 +412,6 @@
       "coffee_shop_glass.glb": 329852,
       "coffee_shop_glass_lod1.glb": 270720,
       "coffee_shop_glass_lod2.glb": 206292
-    },
-    "hero": {
-      "triangles": 47890,
-      "release": "hero",
-      "files": {
-        "8k": 287033576,
-        "4k": 93906664,
-        "2k": 30319660,
-        "1k": 12079292
-      },
-      "web": 3732336,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/coffee_shop_glass_hero_{size}.glb"
     }
   },
   {
@@ -511,18 +451,6 @@
       "colonial_corner_building.glb": 3884592,
       "colonial_corner_building_lod1.glb": 3518016,
       "colonial_corner_building_lod2.glb": 2818008
-    },
-    "hero": {
-      "triangles": 97908,
-      "release": "hero",
-      "files": {
-        "8k": 395197212,
-        "4k": 144091252,
-        "2k": 53972760,
-        "1k": 27397740
-      },
-      "web": 8518224,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/colonial_corner_building_hero_{size}.glb"
     }
   },
   {
@@ -754,18 +682,6 @@
       "joglo.glb": 2059816,
       "joglo_lod1.glb": 2049328,
       "joglo_lod2.glb": 1999580
-    },
-    "hero": {
-      "triangles": 191226,
-      "release": "hero",
-      "files": {
-        "8k": 206906372,
-        "4k": 88527636,
-        "2k": 48327032,
-        "1k": 36251172
-      },
-      "web": 5737372,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/joglo_hero_{size}.glb"
     }
   },
   {
@@ -850,18 +766,6 @@
       "kerala_gatehouse.glb": 3581900,
       "kerala_gatehouse_lod1.glb": 3350624,
       "kerala_gatehouse_lod2.glb": 3226192
-    },
-    "hero": {
-      "triangles": 1306299,
-      "release": "hero",
-      "files": {
-        "8k": 568877988,
-        "4k": 343864512,
-        "2k": 265231192,
-        "1k": 241783436
-      },
-      "web": 37304496,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/kerala_gatehouse_hero_{size}.glb"
     }
   },
   {
@@ -900,18 +804,6 @@
       "market_stall.glb": 1958164,
       "market_stall_lod1.glb": 1807732,
       "market_stall_lod2.glb": 1331996
-    },
-    "hero": {
-      "triangles": 436020,
-      "release": "hero",
-      "files": {
-        "8k": 160310324,
-        "4k": 68202560,
-        "2k": 42516524,
-        "1k": 35875956
-      },
-      "web": 4323636,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/market_stall_hero_{size}.glb"
     }
   },
   {
@@ -1097,18 +989,6 @@
       "ottoman_house.glb": 4623244,
       "ottoman_house_lod1.glb": 4355104,
       "ottoman_house_lod2.glb": 4238516
-    },
-    "hero": {
-      "triangles": 1068775,
-      "release": "hero",
-      "files": {
-        "8k": 679299264,
-        "4k": 352576212,
-        "2k": 237883332,
-        "1k": 203630924
-      },
-      "web": 33632604,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/ottoman_house_hero_{size}.glb"
     }
   },
   {
@@ -1135,18 +1015,6 @@
       "paddy_hut.glb": 1337188,
       "paddy_hut_lod1.glb": 1295672,
       "paddy_hut_lod2.glb": 1263456
-    },
-    "hero": {
-      "triangles": 6204,
-      "release": "hero",
-      "files": {
-        "8k": 59231608,
-        "4k": 20170688,
-        "2k": 6844688,
-        "1k": 2323924
-      },
-      "web": 1314960,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/paddy_hut_hero_{size}.glb"
     }
   },
   {
@@ -1673,18 +1541,6 @@
       "split_gate.glb": 1347036,
       "split_gate_lod1.glb": 1332924,
       "split_gate_lod2.glb": 1312764
-    },
-    "hero": {
-      "triangles": 23612,
-      "release": "hero",
-      "files": {
-        "8k": 68711112,
-        "4k": 25825416,
-        "2k": 10146116,
-        "1k": 5148608
-      },
-      "web": 1698924,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/split_gate_hero_{size}.glb"
     }
   },
   {
@@ -3308,7 +3164,7 @@
         "2k": 5866604,
         "1k": 3195704
       },
-      "web": 835252,
+      "web": 884052,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/office_chair_hero_{size}.glb"
     }
   },
@@ -3579,7 +3435,7 @@
         "2k": 6597896,
         "1k": 4541028
       },
-      "web": 713732,
+      "web": 839676,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/delivery_bag_hero_{size}.glb"
     }
   },
@@ -4819,18 +4675,6 @@
       "bonang.glb": 1108636,
       "bonang_lod1.glb": 691012,
       "bonang_lod2.glb": 512128
-    },
-    "hero": {
-      "triangles": 67420,
-      "release": "hero",
-      "files": {
-        "8k": 45974452,
-        "4k": 16196924,
-        "2k": 6815272,
-        "1k": 3894140
-      },
-      "web": 704920,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/bonang_hero_{size}.glb"
     }
   },
   {
@@ -4966,18 +4810,6 @@
       "gender.glb": 749708,
       "gender_lod1.glb": 632632,
       "gender_lod2.glb": 549672
-    },
-    "hero": {
-      "triangles": 40820,
-      "release": "hero",
-      "files": {
-        "8k": 46518304,
-        "4k": 16429152,
-        "2k": 6550924,
-        "1k": 3314136
-      },
-      "web": 754796,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/gender_hero_{size}.glb"
     }
   },
   {
@@ -5068,7 +4900,7 @@
         "2k": 11118988,
         "1k": 9444140
       },
-      "web": 1179920,
+      "web": 1397908,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/kendang_hero_{size}.glb"
     }
   },
@@ -5150,18 +4982,6 @@
       "saron.glb": 581836,
       "saron_lod1.glb": 506708,
       "saron_lod2.glb": 447096
-    },
-    "hero": {
-      "triangles": 34494,
-      "release": "hero",
-      "files": {
-        "8k": 41454912,
-        "4k": 14147352,
-        "2k": 5401280,
-        "1k": 2647164
-      },
-      "web": 564904,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/saron_hero_{size}.glb"
     }
   },
   {
@@ -5269,18 +5089,6 @@
       "floor_carpet.glb": 1066240,
       "floor_carpet_lod1.glb": 1066240,
       "floor_carpet_lod2.glb": 1066244
-    },
-    "hero": {
-      "triangles": 6348,
-      "release": "hero",
-      "files": {
-        "8k": 233492572,
-        "4k": 56998280,
-        "2k": 12935576,
-        "1k": 2558572
-      },
-      "web": 3140168,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/floor_carpet_hero_{size}.glb"
     }
   },
   {
@@ -5307,18 +5115,6 @@
       "floor_cement_tile.glb": 572392,
       "floor_cement_tile_lod1.glb": 572392,
       "floor_cement_tile_lod2.glb": 572396
-    },
-    "hero": {
-      "triangles": 45068,
-      "release": "hero",
-      "files": {
-        "8k": 102658096,
-        "4k": 36027024,
-        "2k": 12190776,
-        "1k": 4796276
-      },
-      "web": 2261372,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/floor_cement_tile_hero_{size}.glb"
     }
   },
   {
@@ -5345,18 +5141,6 @@
       "floor_ceramic.glb": 377264,
       "floor_ceramic_lod1.glb": 377264,
       "floor_ceramic_lod2.glb": 377268
-    },
-    "hero": {
-      "triangles": 6348,
-      "release": "hero",
-      "files": {
-        "8k": 32523768,
-        "4k": 11043924,
-        "2k": 3947692,
-        "1k": 1500044
-      },
-      "web": 576160,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/floor_ceramic_hero_{size}.glb"
     }
   },
   {
@@ -5383,18 +5167,6 @@
       "floor_parquet.glb": 635252,
       "floor_parquet_lod1.glb": 635252,
       "floor_parquet_lod2.glb": 635256
-    },
-    "hero": {
-      "triangles": 18140,
-      "release": "hero",
-      "files": {
-        "8k": 51739524,
-        "4k": 16654928,
-        "2k": 5601712,
-        "1k": 2208608
-      },
-      "web": 742624,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/floor_parquet_hero_{size}.glb"
     }
   },
   {
@@ -5421,18 +5193,6 @@
       "floor_terrazzo.glb": 624008,
       "floor_terrazzo_lod1.glb": 624008,
       "floor_terrazzo_lod2.glb": 624012
-    },
-    "hero": {
-      "triangles": 12,
-      "release": "hero",
-      "files": {
-        "8k": 87409164,
-        "4k": 27772448,
-        "2k": 8349164,
-        "1k": 2480060
-      },
-      "web": 2285960,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/floor_terrazzo_hero_{size}.glb"
     }
   },
   {
@@ -5714,18 +5474,6 @@
       "ampera_bridge.glb": 2571764,
       "ampera_bridge_lod1.glb": 1090644,
       "ampera_bridge_lod2.glb": 231692
-    },
-    "hero": {
-      "triangles": 57488,
-      "release": "hero",
-      "files": {
-        "8k": 127844104,
-        "4k": 44758164,
-        "2k": 18825008,
-        "1k": 12289720
-      },
-      "web": 2534756,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/ampera_bridge_hero_{size}.glb"
     }
   },
   {
@@ -5821,18 +5569,6 @@
       "borobudur.glb": 29441348,
       "borobudur_lod1.glb": 5607304,
       "borobudur_lod2.glb": 1453232
-    },
-    "hero": {
-      "triangles": 669556,
-      "release": "hero",
-      "files": {
-        "8k": 388586936,
-        "4k": 220284044,
-        "2k": 155147892,
-        "1k": 133827376
-      },
-      "web": 26805124,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/borobudur_hero_{size}.glb"
     }
   },
   {
@@ -5940,18 +5676,6 @@
       "gbk_stadium.glb": 2650864,
       "gbk_stadium_lod1.glb": 929768,
       "gbk_stadium_lod2.glb": 329608
-    },
-    "hero": {
-      "triangles": 178930,
-      "release": "hero",
-      "files": {
-        "8k": 197903748,
-        "4k": 73696224,
-        "2k": 37552104,
-        "1k": 28962176
-      },
-      "web": 5905424,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/gbk_stadium_hero_{size}.glb"
     }
   },
   {
@@ -5997,18 +5721,6 @@
       "gedung_sate.glb": 2723012,
       "gedung_sate_lod1.glb": 712456,
       "gedung_sate_lod2.glb": 327360
-    },
-    "hero": {
-      "triangles": 165616,
-      "release": "hero",
-      "files": {
-        "8k": 241057644,
-        "4k": 94875480,
-        "2k": 44935288,
-        "1k": 30518648
-      },
-      "web": 7052088,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/gedung_sate_hero_{size}.glb"
     }
   },
   {
@@ -6058,18 +5770,6 @@
       "kl_tower.glb": 3343680,
       "kl_tower_lod1.glb": 1127364,
       "kl_tower_lod2.glb": 396948
-    },
-    "hero": {
-      "triangles": 107341,
-      "release": "hero",
-      "files": {
-        "8k": 199522696,
-        "4k": 69254840,
-        "2k": 29422240,
-        "1k": 19725400
-      },
-      "web": 4206308,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/kl_tower_hero_{size}.glb"
     }
   },
   {
@@ -6343,7 +6043,7 @@
         "2k": 2242312,
         "1k": 1403300
       },
-      "web": 266104,
+      "web": 277028,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/market_umbrella_hero_{size}.glb"
     }
   },
@@ -6449,18 +6149,6 @@
       "banana_plant.glb": 910016,
       "banana_plant_lod1.glb": 605172,
       "banana_plant_lod2.glb": 429432
-    },
-    "hero": {
-      "triangles": 132072,
-      "release": "hero",
-      "files": {
-        "8k": 101102324,
-        "4k": 36073356,
-        "2k": 15510504,
-        "1k": 8474340
-      },
-      "web": 1456180,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/banana_plant_hero_{size}.glb"
     }
   },
   {
@@ -6639,18 +6327,6 @@
       "mango_tree.glb": 1751172,
       "mango_tree_lod1.glb": 1440924,
       "mango_tree_lod2.glb": 1367724
-    },
-    "hero": {
-      "triangles": 296270,
-      "release": "hero",
-      "files": {
-        "8k": 58583508,
-        "4k": 29776080,
-        "2k": 19664140,
-        "1k": 16167488
-      },
-      "web": 1866248,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/mango_tree_hero_{size}.glb"
     }
   },
   {
@@ -6795,18 +6471,6 @@
       "rain_tree.glb": 1785004,
       "rain_tree_lod1.glb": 1474764,
       "rain_tree_lod2.glb": 1401560
-    },
-    "hero": {
-      "triangles": 271840,
-      "release": "hero",
-      "files": {
-        "8k": 71444852,
-        "4k": 32994168,
-        "2k": 20113900,
-        "1k": 15774844
-      },
-      "web": 2181260,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/rain_tree_hero_{size}.glb"
     }
   },
   {
@@ -7146,7 +6810,7 @@
         "2k": 3933572,
         "1k": 2856968
       },
-      "web": 441752,
+      "web": 456696,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/bike_brake_disc_hero_{size}.glb"
     }
   },
@@ -7388,7 +7052,7 @@
         "2k": 8212896,
         "1k": 4718344
       },
-      "web": 1125040,
+      "web": 1132364,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/bike_chain_hero_{size}.glb"
     }
   },
@@ -7444,7 +7108,7 @@
         "2k": 10826748,
         "1k": 9341684
       },
-      "web": 1115060,
+      "web": 1271852,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/bike_chain_guide_hero_{size}.glb"
     }
   },
@@ -8777,7 +8441,7 @@
         "2k": 2934620,
         "1k": 1636396
       },
-      "web": 351072,
+      "web": 368604,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/coffee_sachets_hero_{size}.glb"
     }
   },
@@ -8982,7 +8646,7 @@
         "2k": 2485292,
         "1k": 1585164
       },
-      "web": 234980,
+      "web": 253296,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/gas_cylinder_hero_{size}.glb"
     }
   },
@@ -9437,7 +9101,7 @@
         "2k": 62901464,
         "1k": 49147404
       },
-      "web": 8042936,
+      "web": 8243812,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/broken_concrete_road_hero_{size}.glb"
     }
   },
@@ -9543,7 +9207,7 @@
         "2k": 88203044,
         "1k": 68734824
       },
-      "web": 11300236,
+      "web": 11523760,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/collapsed_road_hero_{size}.glb"
     }
   },
@@ -9636,7 +9300,7 @@
         "2k": 111071184,
         "1k": 94972532
       },
-      "web": 14271364,
+      "web": 14508872,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/cracked_road_hero_{size}.glb"
     }
   },
@@ -9775,7 +9439,7 @@
         "2k": 139082752,
         "1k": 122040356
       },
-      "web": 16774416,
+      "web": 17171832,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/muddy_road_hero_{size}.glb"
     }
   },
@@ -9861,7 +9525,7 @@
         "2k": 3614692,
         "1k": 1713356
       },
-      "web": 518076,
+      "web": 532684,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/pecel_lele_banner_hero_{size}.glb"
     }
   },
@@ -9900,18 +9564,6 @@
       "pedestrian_bridge.glb": 454340,
       "pedestrian_bridge_lod1.glb": 206376,
       "pedestrian_bridge_lod2.glb": 131096
-    },
-    "hero": {
-      "triangles": 80314,
-      "release": "hero",
-      "files": {
-        "8k": 160151632,
-        "4k": 59100056,
-        "2k": 26245560,
-        "1k": 16921124
-      },
-      "web": 3226140,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/pedestrian_bridge_hero_{size}.glb"
     }
   },
   {
@@ -9957,7 +9609,7 @@
         "2k": 88646168,
         "1k": 74674608
       },
-      "web": 11056204,
+      "web": 11318680,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/potholed_road_hero_{size}.glb"
     }
   },
@@ -10169,7 +9821,7 @@
         "2k": 10009568,
         "1k": 6731112
       },
-      "web": 1394868,
+      "web": 1413932,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/utility_pole_hero_{size}.glb"
     }
   },
@@ -10220,7 +9872,7 @@
         "2k": 90550864,
         "1k": 73331428
       },
-      "web": 11016488,
+      "web": 11272164,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/washed_out_road_hero_{size}.glb"
     }
   },
@@ -10633,7 +10285,7 @@
         "2k": 8562820,
         "1k": 4768376
       },
-      "web": 1231136,
+      "web": 1312632,
       "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/becak_hero_{size}.glb"
     }
   },
@@ -11411,18 +11063,6 @@
       "air_bubbles.glb": 4191000,
       "air_bubbles_lod1.glb": 989160,
       "air_bubbles_lod2.glb": 220300
-    },
-    "hero": {
-      "triangles": 363760,
-      "release": "hero",
-      "files": {
-        "8k": 20211704,
-        "4k": 17806412,
-        "2k": 17205272,
-        "1k": 17054396
-      },
-      "web": 1361660,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/air_bubbles_hero_{size}.glb"
     }
   },
   {
@@ -11448,18 +11088,6 @@
       "water_crown.glb": 2348448,
       "water_crown_lod1.glb": 747092,
       "water_crown_lod2.glb": 316756
-    },
-    "hero": {
-      "triangles": 455577,
-      "release": "hero",
-      "files": {
-        "8k": 23687384,
-        "4k": 19669732,
-        "2k": 18554108,
-        "1k": 18232364
-      },
-      "web": 561080,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/water_crown_hero_{size}.glb"
     }
   },
   {
@@ -11485,18 +11113,6 @@
       "water_drop.glb": 1080920,
       "water_drop_lod1.glb": 317348,
       "water_drop_lod2.glb": 102064
-    },
-    "hero": {
-      "triangles": 166180,
-      "release": "hero",
-      "files": {
-        "8k": 11903624,
-        "4k": 7733152,
-        "2k": 6574288,
-        "1k": 6235644
-      },
-      "web": 135796,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/water_drop_hero_{size}.glb"
     }
   },
   {
@@ -11522,18 +11138,6 @@
       "water_jet.glb": 1293704,
       "water_jet_lod1.glb": 401736,
       "water_jet_lod2.glb": 141208
-    },
-    "hero": {
-      "triangles": 209464,
-      "release": "hero",
-      "files": {
-        "8k": 14956148,
-        "4k": 9916364,
-        "2k": 8464060,
-        "1k": 8025164
-      },
-      "web": 209688,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/water_jet_hero_{size}.glb"
     }
   },
   {
@@ -11561,18 +11165,6 @@
       "water_pour.glb": 4378348,
       "water_pour_lod1.glb": 1206624,
       "water_pour_lod2.glb": 576300
-    },
-    "hero": {
-      "triangles": 725680,
-      "release": "hero",
-      "files": {
-        "8k": 40899772,
-        "4k": 31690648,
-        "2k": 28810036,
-        "1k": 27788916
-      },
-      "web": 637728,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/water_pour_hero_{size}.glb"
     }
   },
   {
@@ -11635,18 +11227,6 @@
       "water_teardrop.glb": 1225800,
       "water_teardrop_lod1.glb": 315856,
       "water_teardrop_lod2.glb": 87472
-    },
-    "hero": {
-      "triangles": 217456,
-      "release": "hero",
-      "files": {
-        "8k": 14138296,
-        "4k": 9762988,
-        "2k": 8525196,
-        "1k": 8169224
-      },
-      "web": 151992,
-      "url": "https://github.com/nexusrouters/blender-3d-assets/releases/download/hero/water_teardrop_hero_{size}.glb"
     }
   }
 ]
