@@ -8,11 +8,12 @@ from build import GALLERY, HUB, ORDER, REPO, ROOT, category, load
 TAG = "monochrome"; SOURCE = ROOT / "dist/monochrome"; OUT = ROOT / "dist/monochrome-zip"; BATCH = 30  # GitHub allows about 80 uploads a minute
 def gh(*a, **k): return subprocess.run(["gh", *a, "--repo", REPO], capture_output=True, text=True, **k)
 def licence(assets):
-    lines = [f'"{a["title"]}" from Asia 3D Assets by FudOne{" and " + a["author"] if a["author"] else ""}, {HUB}, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: colours turned to grey.{" " + a["also"] if a["also"] else ""}' for a in assets]
+    lines = [f'"{a["title"]}" from Asia 3D Assets by PandhuWibowo{" and " + a["author"] if a["author"] else ""}, {HUB}, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: colours turned to grey.{" " + a["also"] if a["also"] else ""}' for a in assets]
     return "Put this in your credits:\n\n" + "\n".join(lines) + "\n"
 def pack(job):
     name, assets = job; path = OUT / f"{name}.zip"; members = [("LICENCE.txt", licence(assets).encode())]
     if any("Rocketbox" in a["also"] for a in assets): members.append(("LICENSE-Rocketbox.txt", (ROOT / "LICENSE-Rocketbox.txt").read_bytes()))
+    if any("ICT-FaceKit" in a["also"] for a in assets): members.append(("LICENSE-ICT-FaceKit.txt", (ROOT / "LICENSE-ICT-FaceKit.txt").read_bytes()))
     with zipfile.ZipFile(path, "w") as z:
         def add(n, data): z.writestr(zipfile.ZipInfo(n, (2020, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED, 6)
         for n, data in members: add(n, data)

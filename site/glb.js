@@ -33,7 +33,7 @@ export function recolour(file, changes) {
     const c = changes[m.name]; if (!c) continue; const p = m.pbrMetallicRoughness ??= {}
     if (c.factor) p.baseColorFactor = [...c.factor, p.baseColorFactor?.[3] ?? 1]
     if (c.glow) m.emissiveFactor = c.glow
-    if (c.picture) { const was = json.textures[p.baseColorTexture.index], glows = m.emissiveTexture && source(json.textures[m.emissiveTexture.index]) === source(was); json.images.push({ name: `${m.name}_new`, mimeType: c.picture.type, bufferView: add(c.picture.data) }); const now = { source: json.images.length - 1 }, web = c.picture.type === 'image/webp'; json.textures.push({ ...was.sampler === undefined ? {} : { sampler: was.sampler }, ...web ? { extensions: { EXT_texture_webp: now } } : now }); p.baseColorTexture = { ...p.baseColorTexture, index: json.textures.length - 1 }; if (glows) m.emissiveTexture = { ...m.emissiveTexture, index: json.textures.length - 1 } }
+    if (c.picture) { const was = json.textures[p.baseColorTexture.index], glows = m.emissiveTexture && source(json.textures[m.emissiveTexture.index]) === source(was), leaf = m.extensions?.KHR_materials_diffuse_transmission; json.images.push({ name: `${m.name}_new`, mimeType: c.picture.type, bufferView: add(c.picture.data) }); const now = { source: json.images.length - 1 }, web = c.picture.type === 'image/webp'; json.textures.push({ ...was.sampler === undefined ? {} : { sampler: was.sampler }, ...web ? { extensions: { EXT_texture_webp: now } } : now }); p.baseColorTexture = { ...p.baseColorTexture, index: json.textures.length - 1 }; if (glows) m.emissiveTexture = { ...m.emissiveTexture, index: json.textures.length - 1 }; if (leaf?.diffuseTransmissionColorTexture) leaf.diffuseTransmissionColorTexture.index = json.textures.length - 1 }
   }
   return tidy(json, bins)
 }
@@ -56,7 +56,7 @@ const LISTS = ['accessors', 'bufferViews', 'images', 'samplers', 'textures', 'ma
     Things with the same key share shapes and pictures. pose = {name of a node: {rotation, translation, scale}} replaces where the bones rest, still = leave the motions out.
     on = [place in the list of an earlier thing, name of one of its nodes or nothing] hangs this one there. wears = place in the list of the thing whose skeleton this one uses, for clothes; the bones are matched by name.
     credit = text for everybody who has a share in it. */
-export function join(things, title = 'Asia 3D Assets', credit = 'CC0 1.0, Asia 3D Assets by FudOne') {
+export function join(things, title = 'Asia 3D Assets', credit = 'CC BY 4.0, Asia 3D Assets by PandhuWibowo') {
   const out = Object.fromEntries(LISTS.map(k => [k, []])), bins = [], once = new Map(), used = new Set(), needed = new Set(), roots = [], at = []; let long = 0, lights
   for (const [n, t] of things.entries()) {
     const { json, bin } = t.file; let base = once.get(t.key ?? t.file)

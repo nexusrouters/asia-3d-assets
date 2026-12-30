@@ -1,8 +1,9 @@
 """Builds the gallery (GitHub Pages) and the wiki from every info.json, the pages in wiki/, and the files in site/.
     python3 tools/site/build.py OUT
 Writes OUT/gallery and OUT/wiki. Needs only Python and cwebp, and only the asset folders that are present."""
-import json, math, os, pathlib, re, shutil, struct, subprocess, sys, urllib.parse
+import json, math, os, pathlib, re, shutil, struct, subprocess, sys, tarfile, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from html import escape
 from statistics import median
 from check import offered
@@ -26,7 +27,7 @@ def load():
         steps = [(name + x + ".glb", d.get("triangles" + x)) for x in ("", "_lod1", "_lod2") if name + x + ".glb" in sizes]
         h = here / "hero.json"; h = json.loads(h.read_text()) if h.exists() else None; hero = h and dict(tri=h["triangles"], files=h["files"], release=h["release"], web=h["web"] if (HERO / f"{name}_hero_web.glb").exists() else 0)
         items.append(dict(name=name, title=d["title"], cat=here.parent.name, hero=hero, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
-            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on), **{k: d[k] for k in ("mounts", "inside") if k in d}, **(dict(fits=d["fits"]) if here.parent.name == "hair" and "fits" in d else {})))
+            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", "")), ("The hero version contains the face shape of ICT-FaceKit, MIT (see LICENSE-ICT-FaceKit.txt).", hero and here.parent.name in ("heads", "characters"))) if on), **{k: d[k] for k in ("mounts", "inside") if k in d}, **(dict(fits=d["fits"]) if here.parent.name == "hair" and "fits" in d else {})))
     return items
 def category(name):
     p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; text, _, notes = text.partition("<!-- below the models -->"); first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip(), notes=notes.strip())
@@ -145,11 +146,40 @@ def build_wiki(out, items, cats):
         (out / f"{c['title']}.md").write_text(fill("\n\n".join(p for p in parts if p), f"wiki/category/{c['id']}.md"))
 
 # ---------------------------------------------------------------- gallery
+def pack_server(out):
+    """The MCP server as a package, so that npx can start it from the address of the gallery."""
+    def plain(i): i.mode, i.mtime, i.uid, i.gid, i.uname, i.gname = 0o644, 0, 0, 0, "", ""; return i
+    with tarfile.open(out / "mcp.tgz", "w:gz") as t:
+        for name, path in (("package.json", "tools/mcp/package.json"), ("server.mjs", "tools/mcp/server.mjs"), ("LICENSE", "tools/LICENSE")): t.add(ROOT / path, f"package/{name}", filter=plain)
+def made(out, items):
+    """made.html: what other people built and wrote, from site/made.json. A picture of a game belongs to its maker: "shots" are pictures in site/made that the licence of the game or a yes from its maker lets us show, and "licence" is that licence. "cover" is the picture that the game's own page gives out for links to it. It stays on that site; when it is gone from there, the game shows only its models, like every game without a picture. "ours" are our own hero pictures of models that the game uses, for as long as there is nothing from the game itself. A video with "wide" is wider than high. A name that is not in the pack, or a picture that is not there, stops the build."""
+    own = lambda n: next((ROOT / "assets").glob(f"*/{n}/hero.webp"), ROOT / n); d = json.loads((ROOT / "site/made.json").read_text()); title = {a["name"]: a["title"].split(",")[0] for a in items}; page = (ROOT / "site/made.html").read_text(); wrong = {n for e in d["games"] + d["videos"] for n in e["uses"]} - set(title) | {f for g in d["games"] for f in g.get("shots", {}) if not (ROOT / "site/made" / f).is_file()} | {n for g in d["games"] for n in g.get("ours", {}) if n not in g["uses"] or not own(n).is_file()}
+    if wrong: sys.exit(f"site/made.json names models that are not in the pack, or pictures that are not in site/made: {', '.join(sorted(wrong))}")
+    def cast(names, most):
+        shown = "".join(f'<li><a href="./#{n}"><img src="thumbs/{n}.webp" alt="" loading="lazy" width="540" height="360">{escape(title[n])}</a></li>' for n in names[:most]); rest = [f'<a href="./#{n}">{escape(title[n])}</a>' for n in names[most:]]
+        return (f'<ul class="cast">{shown}</ul>' if names else "") + (f'<details class="rest"><summary>and {len(rest)} more</summary><p>{", ".join(rest)}</p></details>' if rest else "")
+    def reel(g):
+        if g.get("cover") and not g.get("shots"): return f'<div class="shots"><a class="cover" href="{escape(g["link"])}"><img src="{escape(g["cover"][0])}" alt="{escape(g["cover"][1])}" loading="lazy" width="1200" height="630" onerror="this.closest(\'.shots\').remove()"></a><p class="rights">Title picture from {escape(g["cover"][0].split("/")[2])}</p></div>'
+        if g.get("ours") and not g.get("shots"):
+            for n in g["ours"]: shutil.copy(own(n), out / "made" / f"{n}.webp")
+            pictures = "".join(f'<figure><a href="./#{n}"><img src="made/{n}.webp" alt="{escape(title[n])}" loading="lazy" width="1800" height="1200"></a><figcaption>{escape(say)}</figcaption></figure>' for n, say in g["ours"].items())
+            return f'<div class="shots"><div class="reel" role="group" aria-label="Models in {escape(g["name"])}" tabindex="0">{pictures}</div><p class="rights">Our own pictures of models in the game, not scenes from it.</p></div>'
+        if not g.get("shots"): return ""
+        pictures = "".join(f'<figure><img src="made/{escape(f)}" alt="" loading="lazy" width="1200" height="800"><figcaption>{escape(say)}</figcaption></figure>' for f, say in g["shots"].items())
+        return f'<div class="shots"><div class="reel" role="group" aria-label="Pictures from {escape(g["name"])}" tabindex="0">{pictures}</div>' + (f'<p class="rights">Pictures from the game by {escape(g["by"])}, <a href="{escape(g["licence"][1])}">{escape(g["licence"][0])}</a>.</p>' if g.get("licence") else "") + "</div>"
+    def game(g): return f'<article class="game"><div><h3>{escape(g["name"])}</h3><p class="by">by <a href="{escape(g["home"])}">{escape(g["by"])}</a></p><p>{escape(g["about"])}</p><a class="go" href="{escape(g["link"])}">{"See the code of" if g["link"].startswith("https://github.com/") else "Play"} {escape(g["name"])}</a></div><div>{reel(g)}<p class="uses">Uses {len(g["uses"])} of the models</p>{cast(g["uses"], 6)}</div></article>'
+    def film(v):
+        also = " ".join(f'<a href="{escape(to)}">{escape(where)}</a>' for where, to in v.get("also", {}).items())
+        return f'<article class="film"><a class="poster" href="https://www.youtube.com/{"watch?v=" if v.get("wide") else "shorts/"}{v["youtube"]}" data-video="{v["youtube"]}"{" data-wide" if v.get("wide") else ""}><span>{escape(v["maker"])}</span><h3 lang="{v["lang"]}">{escape(v["title"])}</h3><span class="press">Play</span></a><p>{escape(v["about"])}</p>{cast(v["uses"], 4)}' + (f'<p class="also">{also}</p>' if also else "") + "</article>"
+    def post(p): day = date.fromisoformat(p["date"]); return f'<li><time datetime="{day}">{day.day} {day:%b %Y}</time><span><a href="{escape(p["link"])}">{escape(p["who"])}</a> on {escape(p["where"])}</span><p>{escape(p["about"])}</p></li>'
+    words = dict(games="\n".join(map(game, d["games"])), videos="\n".join(map(film, d["videos"])), posts="\n".join(map(post, sorted(d["posts"], key=lambda p: p["date"], reverse=True))), games_count=len(d["games"]), videos_count=len(d["videos"]), models=len({n for e in d["games"] + d["videos"] for n in e["uses"]}))
+    (out / "made.html").write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: str(words[m[1]]), page))
 def build_gallery(out, items, cats):
     for d in ("thumbs", "models"): (out / d).mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "site").iterdir():
         if f.is_file(): shutil.copy(f, out / f.name)
-    play.build(out / "play")
+    shutil.copytree(ROOT / "site/made", out / "made", dirs_exist_ok=True)
+    made(out, items); play.build(out / "play"); pack_server(out)
     for f in ("street.webp", "street.json", "street-wiki.webp", "social.png"):
         if (ROOT / "docs" / f).exists(): shutil.copy(ROOT / "docs" / f, out / f)
         else: print(f"docs/{f} is not in this copy, so the gallery goes without it")
@@ -159,8 +189,8 @@ def build_gallery(out, items, cats):
     def one(a):
         small(a, a["name"], "-resize", "540", "0")
         if a["hero"] and a["hero"]["web"]: shutil.copy(HERO / f"{a['name']}_hero_web.glb", out / "models")
-        for i, s in enumerate(a["steps"]):  # the lighter versions are served here; a full model comes from the repository unless there is nothing lighter
-            if i or len(a["steps"]) == 1: shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
+        for i, s in enumerate(a["steps"]):  # one light version is served here: that of the hero, or else the lighter normal ones. The rest comes from the repository, because GitHub Pages has room for 1 GB
+            if not (a["hero"] and a["hero"]["web"]) and (i or len(a["steps"]) == 1): shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
     with ThreadPoolExecutor() as pool: list(pool.map(one, items))
     (out / "data.json").write_text(json.dumps(dict(hub=HUB, raw=RAW, categories=[{k: c[k] for k in ("id", "title", "about")} for c in cats], assets=items), ensure_ascii=False, separators=(",", ":"))); play.stamp(out)
 if __name__ == "__main__":

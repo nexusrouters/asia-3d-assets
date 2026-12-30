@@ -23,10 +23,17 @@ class Plan:
         if k not in s.memo: r = np.random.default_rng([zlib.crc32(str(key).encode()), *shape]); s.memo[k] = (r.random(shape, F32) if flat else r.standard_normal(shape, F32))
         return s.memo[k]
     def paint(s, px, f, rows=192):
-        """Runs f(window) in strips on all processors and puts the strips together. px = pixels per metre."""
+        """Runs f(window) in strips on all processors and puts the strips together. px = pixels per metre. The sides of the picture become multiples of 8, so that it can be halved three times."""
+        W = round(s.wide * px); px = max(8, round(W / 8) * 8) / s.wide if HERO and W % 8 else px; H = round(s.long * px)
+        if HERO and H % 8: return [stretched(a, round(H / 8) * 8) for a in s.paint_(px, f, rows)]
+        return s.paint_(px, f, rows)
+    def paint_(s, px, f, rows):
         H = round(s.long * px); parts = [(a, min(a + rows, H)) for a in range(0, H, rows)]
         with ThreadPoolExecutor(int(os.environ.get("THREADS", os.cpu_count()))) as ex: out = list(ex.map(lambda r: f(Window(s, px, *r)), parts))
         return [np.concatenate(a) for a in zip(*out)]
+def stretched(a, n):
+    """A picture that repeats along its rows, with n rows."""
+    H = len(a); t = (np.arange(n) + .5) * H / n - .5; j = np.floor(t).astype(int); k = (t - j).astype(F32).reshape(-1, *[1] * (a.ndim - 1)); return a[j % H] * (1 - k) + a[(j + 1) % H] * k
 def along_wall(plan, px, f):
     """A picture for a wall that is plan.long metres long and plan.wide metres high. Only y repeats in a plan, so the wall is painted lying down and turned here."""
     c, n, ro = plan.paint(px, f); return c.swapaxes(0, 1), n.swapaxes(0, 1)[..., [1, 0, 2]], ro.swapaxes(0, 1)
@@ -245,6 +252,11 @@ def occlusion():
     g = bpy.data.node_groups.get("glTF Material Output")
     if not g: g = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree"); g.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat"); g.nodes.new("NodeGroupInput")
     return g
+def caustics(px, n=15, strength=.5, seed=3):
+    """The net of light that waves draw on the floor of a pool, repeating; about 1 on average. Rays from above are bent by the slope of the surface and counted where they arrive."""
+    r = np.random.default_rng(seed); full, px = px, px // 2; g = (np.arange(px * 2) + .5) / (px * 2); X, Y = np.meshgrid(g, g); dx, dy = np.zeros_like(X), np.zeros_like(X)
+    for _ in range(n * 2): k = r.integers(-n, n + 1, 2); w = math.hypot(*k); t = 2 * np.pi * (k[0] * X + k[1] * Y) + r.uniform(0, 6.283); a = r.uniform(.4, 1.) / max(w, 1) ** 1.6 if w >= 2 else 0.; dx += a * k[0] * np.cos(t); dy += a * k[1] * np.cos(t)
+    f = .018 / max(dx.std(), 1e-9); H = np.histogram2d(((Y + f * dy) % 1).ravel(), ((X + f * dx) % 1).ravel(), bins=px, range=((0, 1), (0, 1)))[0] / 4; y, x = np.fft.fftfreq(px)[:, None], np.fft.rfftfreq(px)[None]; H = np.fft.irfft2(np.fft.rfft2(H) * np.exp(-(y * y + x * x) * (px / 260) ** 2 * 20), s=(px, px)); H = np.fft.irfft2(np.pad(np.fft.fftshift(np.fft.rfft2(H), 0), (((full - px) // 2,) * 2, (0, (full - px) // 2)))[np.fft.ifftshift(np.arange(full))], s=(full, full)) * (full / px) ** 2; return 1 + strength * (np.clip(H, 0, 4) ** .8 - np.mean(np.clip(H, 0, 4) ** .8))
 def stone_tiles(name, colours, size=512, tiles=4, seed=5, rough=.85, wet=0.):
     """Pictures for loose stones: tiles x tiles kinds of stone, each about 12 cm wide."""
     size *= FINER; plan = Plan(.12 * tiles, .12 * tiles); r = np.random.default_rng(seed); C = np.array([hexa(colours[k % len(colours)]) * r.uniform(.8, 1.15) for k in r.permutation(tiles * tiles)], F32)

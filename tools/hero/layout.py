@@ -140,9 +140,9 @@ def empty(t, size, n=40):
                     if area > best[0]: best = area, x - tall + 1, start, tall, y - start
                 stack.append((start, v))
         if best[0] < w * h * .04: break
-        _, x, y, a_, b_ = best; full[x:x + a_, y:y + b_] = True; out.append((x * cell, y * cell, a_ * cell, b_ * cell))
+        _, x, y, a_, b_ = best; full[x:x + a_, y:y + b_] = True; out.append((x * cell, y * cell, min(a_ * cell, size[0] - x * cell), min(b_ * cell, size[1] - y * cell)))  # the last cell can reach past the edge of the piece
     return out
-def place(w, h, holes, G):
+def place(w, h, holes, G, strip=0):
     """Puts rectangles, measured in cells and standing upright, into a square of G cells, the tallest first. holes = {number: empty rectangles inside it}. Gives the lower left corners and which ones lie on their side, or None if they do not fit."""
     n = len(w); X, Y, T = np.empty(n, int), np.empty(n, int), np.zeros(n, bool); sky = np.zeros(G, np.int64); free = np.empty((0, 4), np.int64); least = int(w.min())
     for i in np.argsort(-h * 100000 - w, kind="stable"):
@@ -157,7 +157,7 @@ def place(w, h, holes, G):
             m = np.maximum(m[:G - a + 1], m[a - k:a - k + G - a + 1]) if a > k else m[:G - a + 1]; C = np.r_[0, np.cumsum(sky)]; x = int((2 * m - (C[a:] - C[:G - a + 1]) / a).argmin()); y = int(m[x]); spot = x, y
             if y + b > G: return None
             low = sky[x:x + a]; e = np.flatnonzero(np.diff(low)) + 1; e = np.r_[0, e, a]; rest = [(x + int(p), int(low[p]), int(q - p), y - int(low[p])) for p, q in zip(e, e[1:]) if low[p] < y]; sky[x:x + a] = y + b
-        X[i], Y[i] = spot; rest = rest + [(spot[0] + (hy if T[i] else hx), spot[1] + (hx if T[i] else hy), hh if T[i] else hw, hw if T[i] else hh) for hx, hy, hw, hh in holes.get(int(i), [])]; rest = [r for r in rest if r[2] >= least and r[3] >= least]
+        X[i], Y[i] = spot; rest = rest + [(spot[0] + (int(h[i]) - strip - hy - hh if T[i] else hx), spot[1] + (hx if T[i] else hy), hh if T[i] else hw, hw if T[i] else hh) for hx, hy, hw, hh in holes.get(int(i), [])]; rest = [r for r in rest if r[2] >= least and r[3] >= least]
         if rest: free = np.concatenate([free, np.array(rest, np.int64)])
     return X, Y, T
 def pack(sizes, inner, margin):
@@ -165,12 +165,17 @@ def pack(sizes, inner, margin):
     n = len(sizes); G = 8192 if n > 1500 else 4096; strip = max(1, round(margin * G)); lo, hi, best = 0., G / math.sqrt((sizes[:, 0] * sizes[:, 1]).sum()), None; k = hi * .85
     for step in range(60):
         w, h = (np.ceil(sizes[:, i] * k).astype(int) + strip for i in (0, 1)); found = None
-        if w.max() <= G and h.max() <= G: found = place(w, h, {i: [(math.ceil(x * k), math.ceil(y * k), int(a * k), int(b * k)) for x, y, a, b in r] for i, r in inner.items()}, G)
+        if w.max() <= G and h.max() <= G: found = place(w, h, {i: [(math.ceil(x * k), math.ceil(y * k), int(a * k), int(b * k)) for x, y, a, b in r] for i, r in inner.items()}, G, strip)
         if found: lo, best = k, (k / G, np.stack(found[:2], 1) / G + strip / G / 2, found[2])
         else: hi = k
         if best and (hi / lo < 1.006 or step > 8): break
         k = (lo + hi) / 2 if best else k * .88
     return best
+def apart(uv, piece, margin):
+    """Stops if two pieces lie on the same spot of the texture. Points all over the triangles go into cells that are smaller than the gap between two pieces, so a cell never holds points of both."""
+    G = math.ceil(2 / margin); size = np.abs(cross2(uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0])) / 2; r = np.random.default_rng(1); n = np.floor(size * min(2. * G * G, 6e6 / max(size.sum(), .1)) + r.random(len(size))).astype(int); t = np.repeat(np.arange(len(uv)), n)
+    a, b = r.random((2, len(t))); f = a + b > 1; a, b = np.where(f, 1 - a, a), np.where(f, 1 - b, b); q = uv[t, 0] + (uv[t, 1] - uv[t, 0]) * a[:, None] + (uv[t, 2] - uv[t, 0]) * b[:, None]; c = np.clip(q * G, 0, G - 1).astype(np.int64) @ (1, G); who = np.empty(G * G, np.int32); who[c] = piece[t]; bad = who[c] != piece[t]
+    if bad.any(): raise SystemExit(f"Pieces lie on top of each other in the texture, in {len(np.unique(c[bad]))} cells of {G} x {G}. Look at place() and empty() in layout.py.")
 def lay(objects, weight, margin):
     """Puts the finished pieces into the texture layer "Hero", each as sharp as weight(object) asks for and turned so that it fills its rectangle. Gives the number of pieces."""
     skins = [Skin(o, np.maximum(weight(o), 1e-3)) for o in objects]; whole = sum((s.area * s.w ** 2).sum() for s in skins); width = math.sqrt(whole / .62); labs = [charts(s, (margin * 2 * width) ** 2) for s in skins]; n = sum(int(l.max()) + 1 for l in labs); margin = max(.0005, margin * min(1, math.sqrt(2000 / n))); strip = margin * width; flat = flatten(skins, labs); total = 0
@@ -184,9 +189,9 @@ def lay(objects, weight, margin):
         for k in range(len(begin) - 1):
             i = first + k; f = order[begin[k]:begin[k + 1]]
             if room[i] > whole * 2e-4 and np.abs(cross2(u[f, 1] - u[f, 0], u[f, 2] - u[f, 0])).sum() / 2 < .75 * room[i]: inner[i] = empty(u[f], sizes[i])
-    scale, at, turned = pack(sizes, inner, margin)
+    scale, at, turned = pack(sizes, inner, margin); spots = []
     for s, u, order, begin, first in done:
         for k in range(len(begin) - 1):
             i = first + k; f = order[begin[k]:begin[k + 1]]; q = u[f] * scale; q = np.stack([sizes[i, 1] * scale - q[..., 1], q[..., 0]], -1) if turned[i] else q; u[f] = q + at[i]
-        s.o.data.uv_layers["Hero"].uv.foreach_set("vector", u.astype(np.float32).ravel()); s.o.data.update()
-    return total
+        s.o.data.uv_layers["Hero"].uv.foreach_set("vector", u.astype(np.float32).ravel()); s.o.data.update(); net = np.empty(len(u), int); net[order] = first + np.repeat(np.arange(len(begin) - 1), np.diff(begin)); spots.append((u, net))
+    apart(*(np.concatenate(x) for x in zip(*spots)), margin); return total

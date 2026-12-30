@@ -20,8 +20,12 @@ VERSION = hashlib.sha256("".join(re.findall(r"^(?:BLENDER|GODOT|LIBRARIES) = .*"
 WAIT = 'mkdir -p "$TMPDIR" "$HOME"; until [ -e go ]; do sleep 2; done; bash go 2>&1; echo "FARM exit $?"; until [ -e bye ]; do sleep 5; done'
 
 def ssh(command, **k): return subprocess.run([*SSH, NODES[0], command], **k)
+class Failed(SystemExit): """The command on the server ended with an error."""
 def kube(command, data=None, must=True):
-    r = ssh(f"{IN} {command}", input=data, capture_output=True, text=True)
+    for _ in range(20):
+        r = ssh(f"{IN} {command}", input=data, capture_output=True, text=True)
+        if r.returncode != 255: break  # 255 = ssh itself: the line is down for a moment, and the job on the server goes on
+        time.sleep(10)
     if must and r.returncode: sys.exit(f"kubectl {command.split(' --')[0]}: {r.stderr.strip()}")
     return r.stdout
 def apply(*things): kube("apply -f -", json.dumps({"apiVersion": "v1", "kind": "List", "items": things}))
@@ -44,7 +48,7 @@ def start(role, nodes, command=WAIT, memory="3584Mi"):
     for n in nodes: kube(f"wait --for=create pod -l batch.kubernetes.io/job-name={role}-{n} --timeout=60s"); kube(f"wait --for=condition=Ready pod -l batch.kubernetes.io/job-name={role}-{n} --timeout=170s"); pods[n] = pod_of(role)[n]
     return pods
 def pod_of(role): return {p["spec"]["nodeName"]: p["metadata"]["name"] for p in json.loads(kube(f"get pods -l role={role} -o json"))["items"] if p["status"]["phase"] == "Running" and "deletionTimestamp" not in p["metadata"]}
-def end(role, nodes): kube(f"delete job --ignore-not-found --wait=true {' '.join(f'{role}-{n}' for n in nodes)}")
+def end(role, nodes): kube(f"delete job --ignore-not-found --cascade=foreground --wait=true {' '.join(f'{role}-{n}' for n in nodes)}")  # foreground: waits until the pods are gone too, or the next start would wait for a dying pod
 def digest(path):
     with open(path, "rb") as f: return hashlib.file_digest(f, "sha256").hexdigest()
 def send(pods, path, name):
@@ -74,7 +78,7 @@ def follow(role, pods, extra=lambda: "", every=15):
         lines = {n: kube(f"logs {p} --tail=60", must=False) for n, p in left.items()}
         for n, text in lines.items():
             if m := re.search(r"FARM exit (\d+)", text):
-                if m[1] != "0": sys.exit(f"{n} stopped with an error:\n" + "\n".join(text.splitlines()[-25:]))
+                if m[1] != "0": raise Failed(f"{n} stopped with an error:\n" + "\n".join(text.splitlines()[-25:]))
                 del left[n]; yield n
             elif not text and n not in pod_of(role): sys.exit(f"{n}: the pod is gone. The same command starts its share again.")
         state = "  ".join(f"{n} {(re.findall(r'FARM at (.*)', t) or ['starts'])[-1]}" for n, t in lines.items() if n in left) + "  " + extra()
@@ -138,12 +142,16 @@ def run(a):
     folder = pathlib.Path(a.folder).resolve(); command = a.command[1:] if a.command[:1] == ["--"] else a.command
     if a.node not in servers()[1]: sys.exit(f"{a.node} is not ready, or has no tools")
     if a.node in pod_of("run"): sys.exit(f"{a.node} is still busy, see: farm.py status")
-    end("run", [a.node]); pod = start("run", [a.node])[a.node]
+    end("run", [a.node])
+    try: pod = start("run", [a.node])[a.node]
+    except SystemExit: end("run", [a.node]); raise  # it never became ready: no idle job stays on the server
     with tempfile.TemporaryDirectory() as t:
         with tarfile.open(f"{t}/in.tar", "w") as f: f.add(folder, "job")
         send([pod], f"{t}/in.tar", "in.tar")
         go([pod], [f"tar xf in.tar && rm in.tar && cd job && touch ../began && sleep 1 && {shlex.join(command)} || exit; find . -type f -newer ../began -print0 | tar cf ../out.tar --null -T -"])
-        for _ in follow("run", {a.node: pod}): print(kube(f"logs {pod} --tail=15"), end="")
+        try:
+            for _ in follow("run", {a.node: pod}): print(kube(f"logs {pod} --tail=15"), end="")
+        except Failed: end("run", [a.node]); raise  # nothing stays behind on the server
         fetch(pod, "out.tar", f"{t}/out.tar")
         with tarfile.open(f"{t}/out.tar") as f: names = f.getnames(); f.extractall(folder, filter="data")
     end("run", [a.node]); print(f"{len(names)} files came back:", *names[:20])

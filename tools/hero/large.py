@@ -1,12 +1,13 @@
 """What large things need to stay sharp. One 8K picture for a whole house has 4 mm per pixel, so walls, roofs, and floors get pictures that repeat instead (surfaces.py), half a millimetre per pixel.
 What makes them look like one place comes on top: a second texture layout with the shade of corners and eaves, and vertex colours with clouds of tone and the dirt that rain splashes up."""
 import bpy, copy, math, numpy as np
-import shape, surfaces
+import aged, shape, surfaces
 from bake import say
 from shape import dot, ids, labels, unit
 AREA = 45.  # square metres; with more than that, one 8K picture has less than a pixel per millimetre
-R_EDGE = dict(plaster=.006, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
+R_EDGE = dict(plaster=.006, boards=.003, bricks=.005, blocks=.008, andesite=.016, rock=.012, rubble=.02, corridor=.002, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
 linear = lambda c: np.where(np.asarray(c, float) <= .04045, np.asarray(c, float) / 12.92, ((np.asarray(c, float) + .055) / 1.055) ** 2.4)
+hexed = lambda c: "#" + "".join(f"{round(255 * float(v)):02x}" for v in np.where(np.asarray(c) <= .0031308, np.asarray(c) * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055).clip(0, 1))
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def solid(q):
     """Without triangles that have two corners in the same place. Blender falls over them."""
@@ -120,7 +121,7 @@ def parts_of(q):
 def layout(q, i, look, spec, info):
     """Texture coordinates of the material i for a picture that covers wide x long metres. The layout of the asset stays if it is even; beams get their grain along the beam, round poles are unrolled, roofs get their rows across the slope."""
     on = np.flatnonzero(q["M"] == i); P, F, area = flats({"P": q["P"][on]}); U = q["U"][on].astype(float); kind, wide, long = spec[0].__name__, spec[1], spec[2]
-    if kind == "panes": return
+    if kind in ("panes", "carved", "teak") or look.color and kind in ("mosaic", "cutstone", "hardwood", "washed"): return  # their pictures have a fixed place on the wall, and planks, slabs, and small tiles are laid by the asset
     d1, d2 = U[:, 1] - U[:, 0], U[:, 2] - U[:, 0]; k = even(U, area, np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2) if look.color else 0.; up = np.array((0, 0, 1.)); t = np.cross(up, F); level = np.linalg.norm(t, axis=1) < (.04 if kind in UPRIGHT else .30); t = np.where(level[:, None], (1., 0, 0), t); t = unit(t - F * dot(t, F)[:, None]); w = np.cross(F, t); box = lambda t, w: np.stack([np.einsum("nki,ni->nk", P, t), np.einsum("nki,ni->nk", P, w)], -1)
     if kind in ALONG or spec[5] in ("boards", "timber_old"):
         part, mid, ways, size, round_ = info; r = part[on]; a = ways[r, 0]; a = a * np.sign(a[np.arange(len(a)), np.abs(a).argmax(1)])[:, None]; cap = np.abs(dot(a, F)) > .85; w1 = unit(np.where(cap[:, None], ways[r, 1], a) - F * dot(np.where(cap[:, None], ways[r, 1], a), F)[:, None]); V = box(np.cross(w1, F), w1); g = grained(look.color) if k else 1; R = np.random.default_rng(7).random((len(mid), 2))
@@ -132,14 +133,14 @@ def layout(q, i, look, spec, info):
     elif k: V = U * k / (wide, long)
     else: V = box(t, w) / (wide, long)
     q["U"] = q["U"].copy(); q["U"][on] = V
-def split_wood(A):
+def split_wood(A, notes):
     """Wood and bamboo materials are used for walls, single boards, and poles alike, and those of a roof for its slopes and for the caps along its ridge. Every part gets the surface that fits its size."""
-    names = {}; out = {}
+    names = {}; out = {}; set_ = {*A.own.get("surfaces", {}), *A.own.get("keep", ())}
     for me, q in A.parts.items():
         M = q["M"].copy(); info = parts_of(q); part, _, _, size, round_ = info; s = np.sort(size, 1)[:, ::-1]
         for i, l in enumerate(list(A.looks[:A.count])):
             spec = surfaces.choose(l.name, l.kind, bool(l.color)) if l.group == "main" else None; roof = spec and CAPS.get(spec[0].__name__)
-            if not spec or l.kind != "wood" and not roof: continue
+            if not spec or l.name in set_ or l.name in notes and not roof or l.kind != "wood" and not roof: continue
             v = spec[5]; old = "old" in v; one = "timber_old" if old else "timber"; wide = s[:, 1] > WIDEST; pick = np.where(round_, "cane", np.where(s[:, 1] > .16, "bamboo", "cane")) if v == "bamboo" else np.where(wide, v if v.startswith("planks") else "boards" if not old else v, one); pick = np.where(round_ & (v != "bamboo"), one, pick) if not roof else np.where(s[:, 1] < .46, roof, v); on = M == i
             for x in np.unique(pick[part[on]]) if on.any() else ():
                 key = l.name, str(x)
@@ -148,13 +149,15 @@ def split_wood(A):
         A.info[me] = info
 def prepare(A, own):
     """Decides which materials get repeating pictures and lays them out. Gives {number of the material: (painter, wide, long, colour it is painted in, options, variant)}."""
-    A.count = len(A.looks); A.info = {}; split_wood(A); share = np.zeros(len(A.looks)); times = {me: sum(o.data == me for o in A.nodes) for me in A.parts}
+    notes = A.info.get("aged", {}); A.count = len(A.looks); A.info = {}; split_wood(A, notes); share = np.zeros(len(A.looks)); times = {me: sum(o.data == me for o in A.nodes) for me in A.parts}
     for me, q in A.parts.items(): share += np.bincount(q["M"], flats(q)[2] * ~q["H"], len(A.looks)) * times[me]
     main = np.array([l.group == "main" for l in A.looks]); total = share[main].sum(); big = {}; tiled = own.get("tiled", total > AREA)
     for i, l in enumerate(A.looks):
-        if l.group != "main" or l.screen or l.glow.max() > 0 or l.kind in ("print", "paper", "lamp") or not share[i]: continue
-        v = own.get("surfaces", {}).get(l.name) or getattr(l, "wood", None); spec = surfaces.spec(v) if v else surfaces.choose(l.name, l.kind, bool(l.color))
-        if spec and tiled and share[i] > max(.6, total * .005): big[i] = spec; l.group = "tile"
+        if l.group != "main" or l.screen or l.glow.max() > 0 or l.kind in ("print", "paper", "lamp") or l.name in own.get("keep", ()) or not share[i]: continue
+        v = own.get("surfaces", {}).get(l.name) or getattr(l, "wood", None); old = l.name in notes and v in (None, "roof_clay"); spec = aged.spec(l.name, notes[l.name]) if old else surfaces.spec(v) if v else aged.brick(l.name, hexed(tint(l))) if l.name.startswith("brick") else surfaces.choose(l.name, l.kind, bool(l.color), float(np.mean(tint(l))))
+        if spec and not A.thing.outside and spec[5] in ("plaster", "concrete_pale"): spec = surfaces.spec("plaster_clean")  # no rain has run down a wall inside a house
+        if spec and tiled and A.size > 50 and spec[0] in (surfaces.plaster, surfaces.concrete, surfaces.coated): spec = (spec[0], 12., 12., *spec[3:5], spec[5] + "_wide")  # a tower is seen from far away, where a pattern of four metres would show
+        if spec and tiled and (old or share[i] > max(.6, total * .005)): big[i] = spec; l.group = "tile"
         elif spec and l.kind == "wood": l.skin = spec  # small wooden things: the same painters, but in the one shared picture
     edge = np.array([R_EDGE.get(big[i][0].__name__, 0.) if i in big else 0. for i in range(len(A.looks))])
     for me, q in A.parts.items():
@@ -230,16 +233,17 @@ def surface(spec, px):
     return MADE[key]
 def dressed(look, spec, px, shade=None):
     """The material: a repeating picture in a neutral colour, times the colour of the asset. shade = stand-in picture with the shade of the corners, in the second texture layout."""
-    from ground import skin
-    painter, wide, long, ref, options, name = spec
+    from ground import hexa, skin
+    painter, wide, long, ref, options, name = spec; want = tint(look) / getattr(look, "dim", 1.)
+    if ref and name not in surfaces.FINAL and (want / linear(hexa(ref))).max() > .96: ref = hexed(np.minimum(np.maximum(linear(hexa(ref)), want * 1.15), 1)); name = f"{name}_{ref[1:]}"  # a factor only darkens: a colour lighter than the paint gets a picture of its own in lighter paint
     if name not in MADE: c, n, o = surfaces.painted(painter, wide, long, ref, options, min(px, 4 * px / max(wide, long))); MADE[name] = linear(c.astype(np.float32)[::3, ::3]).mean((0, 1)), skin(name, c.astype(np.float32), n.astype(np.float32), o.astype(np.float32)); MADE[name][1].name += "_base"; del c, n, o; say("surface", name, f"{wide:g} x {long:g} m")
-    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(tint(look) / np.maximum(mean, 1e-4), 0, 1)
+    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(want / np.maximum(mean, 1e-4), 0, 1) if ref and name not in surfaces.FINAL else np.ones(3)
     def times(socket, value):
         l = b.inputs[socket].links[0]; s = l.from_socket; N.links.remove(l)
         if np.ndim(value): x = N.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; N.links.new(s, x.inputs[6]); x.inputs[7].default_value = (*map(float, value), 1); N.links.new(x.outputs[2], b.inputs[socket])
         else: x = N.nodes.new("ShaderNodeMath"); x.operation = "MULTIPLY"; N.links.new(s, x.inputs[0]); x.inputs[1].default_value = float(value); N.links.new(x.outputs[0], b.inputs[socket])
     times("Base Color", f)
-    if painter is surfaces.coated: times("Roughness", min(1., look.rough / .8)); times("Metallic", look.metal)
+    if painter in (surfaces.coated, surfaces.gelcoat): times("Roughness", min(1., look.rough / .8) if painter is surfaces.coated else look.rough / .5); times("Metallic", look.metal)
     if shade:
         g = next(x for x in N.nodes if x.type == "GROUP"); l = g.inputs[0].links[0]; N.links.remove(l); t, u, s = N.nodes.new("ShaderNodeTexImage"), N.nodes.new("ShaderNodeUVMap"), N.nodes.new("ShaderNodeSeparateColor"); t.image = shade; u.uv_map = "Hero"; N.links.new(u.outputs[0], t.inputs[0]); N.links.new(t.outputs[0], s.inputs[0]); N.links.new(s.outputs[0], g.inputs[0])
     return m
@@ -258,7 +262,13 @@ def cloud(P, size, seed):
     return out * 2 - 1
 def soil(q, open_, thing):
     """Vertex colours: clouds of tone, dark corners, and the band of dirt that rain throws against the foot of a wall."""
-    P = q["P"].astype(float); up = q["N"][..., 2].astype(float); h = P[..., 2] - thing.low; side = ss(np.abs(up), .6, .2); k = .96 + .040 * cloud(P, 2.3, 1) + .025 * cloud(P, .8, 2); k *= 1 - (.16 + .16 * thing.dirt) * (1 - open_); foot = ss(h + .10 * cloud(P, .30, 3), .62, .04) * side * thing.dirt * 1.1 if thing.outside else 0 * h; c = k[..., None] * (1 - foot[..., None] * (1 - np.array((.56, .46, .34)))); return np.clip(c, 0, 1).astype(np.float32)
+    P = q["P"].astype(float); up = q["N"][..., 2].astype(float); h = P[..., 2] - thing.low; side = ss(np.abs(up), .6, .2); k = .96 + .040 * cloud(P, 2.3, 1) + .025 * cloud(P, .8, 2) if thing.outside else .985 + .010 * cloud(P, 2.3, 1) + .008 * cloud(P, .8, 2); k *= 1 - (.16 + .16 * thing.dirt if thing.outside else .12) * (1 - open_); foot = ss(h + .10 * cloud(P, .30, 3), .62, .04) * side * thing.dirt * 1.1 if thing.outside else 0 * h; c = k[..., None] * (1 - foot[..., None] * (1 - np.array((.56, .46, .34)))); return np.clip(c, 0, 1).astype(np.float32)
+def same_tone(parts, looks, big):
+    """Dark corners and dirt make a wall darker. Its colour gets lighter by as much, so that from a distance the hero is as light as the normal model."""
+    for i, s in big.items():
+        c, a = zip(*((q["C"][q["M"] == i].mean(1), flats({"P": q["P"][q["M"] == i]})[2]) for q in parts.values() if "C" in q)); a = np.concatenate(a); dim = (np.concatenate(c) * a[:, None]).sum(0) / max(a.sum(), 1e-9) if len(a) else np.ones(3); looks[i].dim = np.clip(dim, .5, 1)
+        if (s[3] is None or s[5] in surfaces.FINAL) and 0 < dim.mean() < .94:  # painted in its final colours: less of the darkness instead
+            for q in (q for q in parts.values() if "C" in q): on = q["M"] == i; q["C"][on] = q["C"][on] ** (np.log(.94) / np.log(dim.mean()))
 def sample(a, V):
     """Values of a picture (rows from the bottom) at texture coordinates, a little inside of every triangle."""
     n = len(a); u = V * .94 + V.mean(1, keepdims=True) * .06; x, y = np.clip(u[..., 0] * n - .5, 0, n - 1.001), np.clip(u[..., 1] * n - .5, 0, n - 1.001); i, j = x.astype(int), y.astype(int); f, g = x - i, y - j; return (a[j, i] * (1 - f) + a[j, i + 1] * f) * (1 - g) + (a[j + 1, i] * (1 - f) + a[j + 1, i + 1] * f) * g

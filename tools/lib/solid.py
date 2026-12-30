@@ -24,7 +24,7 @@ def shade(P, angle=40):
         g = np.flatnonzero(count == k)
         for part in np.array_split(g, max(1, len(g) * k * k // 4000000)): rows = order[start[part][:, None] + np.arange(k)]; f = F[rows // 3]; near = np.einsum("gia,gja->gij", f, f) > lim; near |= np.eye(k, dtype=bool); out[rows] = np.einsum("gij,gj,gja->gia", near, w[rows], f)
     bad = np.linalg.norm(out, axis=1) < 1e-14; out[bad] = np.repeat(F, 3, 0)[bad]; return unit(out).reshape(-1, 3, 3)
-NAMES = []
+NAMES, SHADE = [], {}  # SHADE[material] = function (places n x 3, as Blender counts them) -> how much light the colour gives back there, n x 3, 0..1: dirt and wear that belong to a place, not to a picture
 def number(name):
     if name not in NAMES: NAMES.append(name)
     return NAMES.index(name)
@@ -54,8 +54,8 @@ def bag(*pieces):
     """Several pieces as one."""
     out = []
     for p in pieces: out += [p] if isinstance(p, Piece) else [bag(*p)] if p else []
-    q = object.__new__(Piece)
-    for k in "PNUM": setattr(q, k, np.concatenate([getattr(p, k) for p in out]))
+    q = object.__new__(Piece); none = dict(P=np.zeros((0, 3, 3)), N=np.zeros((0, 3, 3)), U=np.zeros((0, 3, 2)), M=np.zeros(0, int))
+    for k in "PNUM": setattr(q, k, np.concatenate([getattr(p, k) for p in out]) if out else none[k])
     return q
 def to_object(name, *pieces, at=(0, 0, 0)):
     """A Blender object whose origin sits at `at`. Triangles without texture coordinates get box projected ones, 1 unit = 1 metre."""
@@ -64,7 +64,13 @@ def to_object(name, *pieces, at=(0, 0, 0)):
     turn = lambda a: np.stack([a[..., 1], -a[..., 0], a[..., 2]], -1); first, v = ids(P); v = v.reshape(-1, 3); again = np.ones(n, bool); again[np.unique(np.sort(v, 1), axis=0, return_index=True)[1]] = False; own, w = np.unique(v[again], return_inverse=True); v[again] = len(first) + w.reshape(-1, 3); first = np.r_[first, first[own]]  # the back of a leaf gets points of its own, or the export drops it as a double
     me = bpy.data.meshes.new(name); me.vertices.add(len(first)); me.vertices.foreach_set("co", turn(P).reshape(-1, 3)[first].astype(np.float32).ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", v.astype(np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype=np.int32)); used, slot = np.unique(M, return_inverse=True)
     for i in used: me.materials.append(material(NAMES[i]))
-    me.polygons.foreach_set("material_index", slot.astype(np.int32).ravel()); me.polygons.foreach_set("use_smooth", np.ones(n, bool)); me.update(calc_edges=True); u = me.uv_layers.new(name="UVMap"); u.uv.foreach_set("vector", U.astype(np.float32).ravel()); me.normals_split_custom_set(turn(N).reshape(-1, 3).astype(np.float32)); o = bpy.data.objects.new(name, me); o.location = (at[1], -at[0], at[2]); bpy.context.scene.collection.objects.link(o); return o
+    me.polygons.foreach_set("material_index", slot.astype(np.int32).ravel()); me.polygons.foreach_set("use_smooth", np.ones(n, bool)); me.update(calc_edges=True); u = me.uv_layers.new(name="UVMap"); u.uv.foreach_set("vector", U.astype(np.float32).ravel()); me.normals_split_custom_set(turn(N).reshape(-1, 3).astype(np.float32)); o = bpy.data.objects.new(name, me); o.location = (at[1], -at[0], at[2]); bpy.context.scene.collection.objects.link(o)
+    if any(NAMES[i] in SHADE for i in used):
+        Q = turn(P).reshape(-1, 3) + np.array(o.location); c = np.ones((n * 3, 4), np.float32); at_ = np.repeat(M, 3)
+        for i in used:
+            if NAMES[i] in SHADE: k = at_ == i; c[k, :3] = SHADE[NAMES[i]](Q[k])
+        me.color_attributes.new("Color", "BYTE_COLOR", "CORNER").data.foreach_set("color", np.clip(c, 0, 1).ravel()); me.update()
+    return o
 
 # ---------------------------------------------------------------- bodies as distance fields: negative inside, positive outside
 class Field:
@@ -176,25 +182,55 @@ def crest(top=.75, bottom=.62, r=.006):
         return out
     return f
 POOL = ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 1))
-def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None):
-    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed."""
+def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None, exact=False, crisp=False):
+    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed; exact = normals from the field itself, so that wide smooth surfaces mirror without a ripple; crisp = the points near a sharp edge or in a narrow groove are pulled onto its line."""
     B = 24; h = h * GRID[LEVEL[0]]; lo, hi = np.floor((f.lo - 2 * h) / (h * B)).astype(int), np.ceil((f.hi + 2 * h) / (h * B)).astype(int); ax = [(np.arange(a, b) + .5) * B * h for a, b in zip(lo, hi)]; c = np.broadcast_to(f(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), [len(a) for a in ax]); near = np.argwhere(np.abs(c) < B * h * 1.05 + 3 * h) + lo; w = 3 * h; G = openvdb.FloatGrid(background=w); G.gridClass = openvdb.GridClass.LEVEL_SET
     def look(o): a = [(np.arange(o[i] * B, o[i] * B + B)) * h for i in range(3)]; d = f(a[0][:, None, None], a[1][None, :, None], a[2][None, None, :]); return o, np.clip(np.broadcast_to(d, (B, B, B)), -w, w).astype(np.float32)
     for o, d in POOL.map(look, near):
         if d.min() < w and d.max() > -w: G.copyFromArray(np.ascontiguousarray(d), ijk=tuple(int(k) * B for k in o))
     G.signedFloodFill(); p, _, q = G.convertToPolygons(0., 0.); p = p.astype(float) * h; q = q[:, ::-1]; T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
     if out_of: c = p[T].mean(1); T = T[np.concatenate(list(POOL.map(lambda g: out_of(*g.T), np.array_split(c, len(c) // 3000 + 1)))) > -.0005]; use, T = np.unique(T, return_inverse=True); p, T = p[use], T.reshape(-1, 3)
-    goal = int(count * COUNT[LEVEL[0]]) if count else None
+    goal = int(count * COUNT[LEVEL[0]]) if count else None; crisp = crisp and LEVEL[0] < 2
+    if crisp: p = onto_edges(f, p, T, h)
     if goal and goal < len(T): p, T = fewer(p, T, goal)
     if true: p = settle(f, p, h)
-    return Piece(p[T], mat, smooth=smooth)
+    if crisp: p = onto_edges(f, p, T, h, 2)
+    q = Piece(p[T], mat, smooth=smooth)
+    if exact and not LEVEL[0]: q.N = true_normals(f, p, T, h, q.N, math.cos(math.radians(smooth * .6)))
+    return q
+def true_normals(f, p, T, h, N, near):
+    """Normals from the field itself, where they fit the shading N. A point on a rounded rim leans as the rim does, and a long triangle of the flat side next to it would carry that lean far into the flat side. There the normal does not change evenly between the corner and the middle of the triangle, and the corner gets the normal that the inside of its own triangle leads to."""
+    def at(a, e):
+        order = np.lexsort(np.floor(a / .04).astype(int).T); parts = np.array_split(order, len(order) // 2000 + 1); out = np.empty_like(a)
+        for part, n in zip(parts, POOL.map(lambda i: slope(f, a[i], e), parts)): out[part] = n
+        return unit(out)
+    P = p[T]; c = P.mean(1); n = at(p, h * .5)[T]; way = unit(2 * at(((P + c[:, None]) / 2).reshape(-1, 3), h * .12).reshape(-1, 3, 3) - at(c, h * .12)[:, None]); F = unit(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]))[:, None]
+    long = np.linalg.norm(P - np.roll(P, 1, 1), axis=2).max(1)[:, None]; even = np.linalg.norm(n - way, axis=2) < np.minimum(.026, 1.6e-4 / long)  # a lean of one degree at the end of a side bends it by two thousandths of its length
+    return np.where((even & (dot(n, N) > near))[..., None], n, np.where((~even & (dot(way, F) > near))[..., None], way, N))
+def by_place(p):
+    """Groups of points that lie close together, so that a field can skip everything far away from them."""
+    key = np.floor(p / .04).astype(int); order = np.lexsort(key.T); cuts = np.flatnonzero(np.any(np.diff(key[order], axis=0), axis=1)) + 1; return [g for part in np.split(order, cuts) for g in np.array_split(part, len(part) // 3000 + 1)]
+def slope(f, a, e): return np.stack([f(*(a[:, k] + (e if k == i else 0) for k in range(3))) - f(*(a[:, k] - (e if k == i else 0) for k in range(3))) for i in range(3)], 1) / (2 * e)
+def onto_edges(f, p, T, h, rounds=3):
+    """Every triangle knows the plane of the surface at its middle; a point goes where the planes of its triangles meet. On a smooth surface that is where it already is, next to an edge it is the edge."""
+    e = h * .12
+    for _ in range(rounds):
+        c = p[T].mean(1); n = np.empty_like(c)
+        def one(g):
+            a = c[g]
+            for _ in range(2): m = slope(f, a, e); L = np.maximum((m * m).sum(1), .3); a = a - m * np.clip(f(a[:, 0], a[:, 1], a[:, 2]) / L, -h * .5, h * .5)[:, None]
+            return g, a, unit(slope(f, a, e))
+        for g, a, m in POOL.map(one, by_place(c)): c[g], n[g] = a, m
+        w = np.linalg.norm(np.cross(p[T[:, 1]] - p[T[:, 0]], p[T[:, 2]] - p[T[:, 0]]), axis=1) ** .5 + 1e-9; A = np.einsum("fi,fj->fij", n, n).reshape(-1, 9) * w[:, None]; b = n * ((n * c).sum(1) * w)[:, None]; v = T.ravel(); N = len(p); add = lambda q: np.stack([np.bincount(v, np.repeat(q[:, i], 3), N) for i in range(q.shape[1])], 1); weight = np.bincount(v, np.repeat(w, 3), N) * .035 + 1e-12
+        x = np.linalg.solve(add(A).reshape(-1, 3, 3) + np.eye(3) * weight[:, None, None], (add(b) + p * weight[:, None])[..., None])[..., 0]; d = x - p; p = p + d * np.minimum(1, h * .7 / np.maximum(np.linalg.norm(d, axis=1), 1e-12))[:, None]
+    return p
 def settle(f, p, h, rounds=2):
     """Moves points exactly onto the surface."""
     e = h * .25
     for _ in range(rounds):
-        key = np.floor(p / .04).astype(int); order = np.lexsort(key.T); cuts = np.flatnonzero(np.any(np.diff(key[order], axis=0), axis=1)) + 1; groups = [g for part in np.split(order, cuts) for g in np.array_split(part, len(part) // 3000 + 1)]
+        groups = by_place(p)
         def one(g):
-            a = p[g]; d = f(a[:, 0], a[:, 1], a[:, 2]); n = np.stack([f(*(a[:, k] + (e if k == i else 0) for k in range(3))) - f(*(a[:, k] - (e if k == i else 0) for k in range(3))) for i in range(3)], 1) / (2 * e); L = np.maximum((n * n).sum(1), .3); return g, a - n * np.clip(d / L, -h * .6, h * .6)[:, None]
+            a = p[g]; d = f(a[:, 0], a[:, 1], a[:, 2]); n = slope(f, a, e); L = np.maximum((n * n).sum(1), .3); return g, a - n * np.clip(d / L, -h * .6, h * .6)[:, None]
         new = p.copy()
         for g, a in POOL.map(one, groups): new[g] = a
         p = new
@@ -268,19 +304,19 @@ def frames(q, closed=False, up=(0, 0, 1)):
     T = unit(T); a = np.cross(T[0], up); a = unit(a if np.linalg.norm(a) > .1 else np.cross(T[0], (1, 0, 0))); A = [a]
     for t in T[1:]: a = unit(A[-1] - t * (A[-1] @ t)); A.append(a)
     A = np.array(A); return A, np.cross(T, A)
-def hose(points, r, mat, n=12, steps=8, section=None, smooth=50, ends=True, up=(0, 0, 1), exact=False):
-    """Hose, wire, or bar along points (s, x, z); r = radius, one number or one for every point. section = outline to use instead of a circle, scaled by r."""
+def hose(points, r, mat, n=12, steps=8, section=None, smooth=50, ends=True, up=(0, 0, 1), exact=False, threads=0):
+    """Hose, wire, or bar along points (s, x, z); r = radius, one number or one for every point. section = outline to use instead of a circle, scaled by r. threads = how many threads lie side by side around it: then it has texture coordinates, the place across them (0 to threads) and along them (metres)."""
     Q = np.asarray(points, float); R = np.broadcast_to(np.asarray(r, float), (len(Q),)); q = np.c_[Q, R] if exact or len(Q) < 3 else curve_part(np.c_[Q, R], False, max(2, int(round(steps * pick(1, .7, .5, .3))))); A, B = frames(q[:, :3], up=up)
     if section is None: t = np.linspace(0, 2 * np.pi, seg(n, pick(8, 6, 5, 4)), endpoint=False); S = np.c_[np.cos(t), np.sin(t)]
     else: S = np.asarray(section, float); S = S if area(S) > 0 else S[::-1]
-    S1 = np.vstack([S, S[:1]]); g = q[:, None, :3] + (A[:, None] * S1[None, :, :1] + B[:, None] * S1[None, :, 1:]) * q[:, None, 3:]; g[:, -1] = g[:, 0]; P, _ = quads(np.swapaxes(g, 0, 1)); out = [P]
+    S1 = np.vstack([S, S[:1]]); g = q[:, None, :3] + (A[:, None] * S1[None, :, :1] + B[:, None] * S1[None, :, 1:]) * q[:, None, 3:]; g[:, -1] = g[:, 0]; far = lambda X: np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; P, U = quads(np.swapaxes(g, 0, 1), np.stack(np.meshgrid(far(S1) / far(S1)[-1] * threads, far(q[:, :3]), indexing="ij"), -1) if threads else None); out = [P]
     if ends: _, T = filled([S]); out += [g[0, :-1][T][:, ::-1], g[-1, :-1][T]]
-    P = np.concatenate(out); c = np.cross(P[0, 1] - P[0, 0], P[0, 2] - P[0, 0]); m = q[:2, :3].mean(0); P = P[:, ::-1] if c @ (P[0].mean(0) - m) < 0 else P
+    P = np.concatenate(out); U = np.concatenate([U, np.full((len(P) - len(U), 3, 2), (.5, 0.))]) if threads else None; c = np.cross(P[0, 1] - P[0, 0], P[0, 2] - P[0, 0]); m = q[:2, :3].mean(0); turn = c @ (P[0].mean(0) - m) < 0; P, U = (P[:, ::-1], U[:, ::-1] if threads else None) if turn else (P, U)
     if ends:  # the lids look away from the path
         k = len(out[0]); T0 = q[1, :3] - q[0, :3]; T1 = q[-1, :3] - q[-2, :3]; a = len(out[1])
         for i, j, t in ((k, k + a, -T0), (k + a, len(P), T1)):
             if np.cross(P[i, 1] - P[i, 0], P[i, 2] - P[i, 0]) @ t < 0: P[i:j] = P[i:j, ::-1].copy()
-    return Piece(P, mat, smooth=smooth)
+    return Piece(P, mat, None, U, smooth=smooth)
 def screw(o, axis, d, h, mat="bolt", key=.5, deep=.6, style="cap", n=24):
     """Head of a screw standing on o and looking along axis: d = diameter, h = height, key = size of the hexagon in it."""
     r = d / 2; k = r * key; deep = h * deep; n = seg(n, 12); n = max(12, n // 6 * 6)

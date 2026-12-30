@@ -26,9 +26,11 @@ These rules make sure that a bakso cart from one person fits next to a bus from 
 
 **Parts that move are separate.** Wheels, steering, and doors are objects of their own, with the origin on their axis.
 
-**Your own work, or free to share.** Assets are published under CC0 1.0 and scripts under MIT, so everything inside has to allow that. CC0 textures from [Poly Haven](https://polyhaven.com) are fine. Name any source in the pull request.
+**One surface in one place.** Where two surfaces lie on the same spot, a game flickers and a render shows black patches. `pipx run tools/site/doubled.py your_asset` lists such spots, and the check of a pull request points out the ones that can be seen. Whatever is hidden inside the model may stay.
 
-**No logos, no real faces.** Invent the brand on the packet and the text on the sign. Characters are nobody in particular.
+**Your own work, or free to share.** Assets are published under CC BY 4.0 and scripts under MIT, so everything inside has to allow that. CC0 textures from [Poly Haven](https://polyhaven.com) are fine. Name any source in the pull request.
+
+**No logos, no real faces.** Invent the brand on the packet and the text on the sign. A historic name on a real building may stay, unless a business uses it today. Characters are nobody in particular.
 
 **Real buildings and statues.** A design can be protected even when it stands on a public square. Send a real building or statue only if one of these is true, and write which one in `rights` in `info.json`:
 

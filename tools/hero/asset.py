@@ -6,13 +6,13 @@ from bake import corners, say
 from nodes import G, X
 from pack import split
 import large, recipes, shape
-SOFT = "leaf", "cloth", "knit", "net", "food", "fur", "paper", "leather"  # what bends without corners
+SOFT = "leaf", "cloth", "braided", "webbing", "knit", "net", "food", "fur", "paper", "leather"  # what bends without corners
 class Look:
     """What a material looks like in the file, and what kind of thing it is."""
     def __init__(s, m, J, own):
         textured = lambda t: bpy.data.images[J["images"][J["textures"][t["index"]]["source"]]["name"]]; p, e = m.get("pbrMetallicRoughness", {}), m.get("extensions", {}); s.name = m["name"]; s.factor = p.get("baseColorFactor", [1, 1, 1, 1]); s.rough, s.metal = p.get("roughnessFactor", 1.), p.get("metallicFactor", 1.); s.color, s.arm, s.bump = (textured(t) if t else None for t in (p.get("baseColorTexture"), p.get("metallicRoughnessTexture"), m.get("normalTexture"))); s.strength = m.get("normalTexture", {}).get("scale", 1.)
         s.mode = m.get("alphaMode", "OPAQUE"); s.glow = np.array(m.get("emissiveFactor", [0, 0, 0])) * e.get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1.); s.coat = e.get("KHR_materials_clearcoat", {}).get("clearcoatFactor", 0.); s.kind = own.get("kinds", {}).get(s.name) or recipes.sort(s.name, 0 if s.arm else s.metal, s.factor[3] if s.mode == "BLEND" else 1., s.glow.max(), s.mode == "MASK")
-        s.group = "leaf" if s.kind == "leaf" else "clear" if s.mode == "BLEND" else "main"; s.screen = "emissiveTexture" in m; s.finish = (tuple(np.round(s.glow, 3)), round(s.coat, 2), s.screen) if s.group == "main" else None; s.skin = None
+        s.group = "leaf" if s.kind == "leaf" else "clear" if s.mode == "BLEND" else "main"; s.screen = "emissiveTexture" in m; s.fuzz = own.get("fuzz", {}).get(s.name); s.finish = (tuple(np.round(s.glow, 3)), round(s.coat, 2), s.screen, *((s.fuzz,) if s.fuzz else ())) if s.group == "main" else None; s.skin = None
     def base(s, g):
         """The values the asset already has, for the recipe to work on."""
         c = tuple(s.factor[:3]) + (1.,); a = s.factor[3]
@@ -26,13 +26,13 @@ class Look:
             return {**out, "color": g.mix(1., g.tex(ci, smooth="Cubic")[0], (*map(float, f), 1.), "MULTIPLY"), "rough": (x - ro) * .8 + y, "metal": 0., "height": h, "skin": y}
         if s.bump: s.bump.colorspace_settings.name = "Non-Color"; out["tilt"] = g.bumped(s.bump, s.strength)
         return out
-    def dress(s, g, thing): g.shine = s.glow, s.screen; b = s.base(g); g.finish({**b, **recipes.KINDS.get(s.kind, recipes.plastic)(g, thing, b)})
+    def dress(s, g, thing): g.shine, g.fuzz = (s.glow, s.screen), s.fuzz; b = s.base(g); g.finish({**b, **recipes.KINDS.get(s.kind, recipes.plastic)(g, thing, b)})
 def limit(v, a, b): return min(max(v, a), b)
 class Asset:
     def __init__(s, name, source, info):
         s.name = name; s.info = json.load(open(info)); own = s.own = recipes.settings(name); bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=source); sc = bpy.context.scene; bpy.context.view_layer.update(); J = split(source)[0]; s.looks = L = [Look(m, J, own) for m in J["materials"]]; say(name, {l.name: l.kind for l in L})
         s.nodes = [o for o in bpy.data.objects if o.type == "MESH"]; s.first = {}; [s.first.setdefault(o.data, o) for o in s.nodes]; box = np.array([o.matrix_world @ Vector(c) for o in s.nodes for c in o.bound_box]); s.lo, s.hi = box.min(0), box.max(0); D = s.size = float(np.linalg.norm(s.hi - s.lo)); s.low, s.high = s.lo[2], s.hi[2]
-        s.radius, s.near, s.far = limit(D * .0012, .0003, .004), limit(D * .012, .003, .05), limit(D * .14, .05, .6); s.thing = recipes.Thing(name, s.info["category"], D, s.low, s.high); s.thing.discs = s.discs(); tol = own.get("tol", D / 12000); budget = own.get("budget", 260000); total = sum(len(me.loop_triangles) for me in s.first if not me.calc_loop_triangles()); s.parts = {}; before = after = moved = 0; clear = [i for i, l in enumerate(L) if l.group != "main"]
+        s.radius, s.near, s.far = limit(D * .0012, .0003, .004), limit(D * .012, .003, .05), limit(D * .14, .05, .6); s.thing = recipes.Thing(name, s.info["category"], D, s.low, s.high); s.thing.discs = s.discs(); tol = own.get("tol", D / 12000); budget = min(own.get("budget", 260000), 220000 if "TWIN" in os.environ else 1e9); total = sum(len(me.loop_triangles) for me in s.first if not me.calc_loop_triangles()); s.parts = {}; before = after = moved = 0; clear = [i for i, l in enumerate(L) if l.group != "main"]
         for me, o in s.first.items():
             t = o.modifiers.new("t", "TRIANGULATE"); t.keep_custom_normals = True; d = bpy.context.evaluated_depsgraph_get(); flat = bpy.data.meshes.new_from_object(o.evaluated_get(d), preserve_all_data_layers=True, depsgraph=d); o.modifiers.remove(t); x = bpy.data.objects.new("tmp", flat); x.matrix_world = o.matrix_world
             if not flat.uv_layers: flat.uv_layers.new(name="UVMap")

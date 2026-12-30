@@ -2,8 +2,11 @@
 # Run it by hand: Actions > Make hero models > Run workflow, or  gh workflow run hero.yml -f assets="angkot becak"
 # The files wait here for five days. When the pictures are good, "Publish hero models" puts them on the release.
 # With -f only_look=true there are only pictures of the recipes, after a few minutes and without any textures or models.
+# With -f photos_of=1234567890 (a run) or -f photos_of=release the finished models are only photographed again. If their leaves do not let light through yet, that is noted
+#   in the files first (tools/hero/thin.py), and the run holds the files too: publish them with  tools/hero/publish.py NAMES --run ID  like new ones.
+# With -f only_web=true only the light copies are made again. Publish them with  tools/hero/publish.py NAMES --run ID --web
 name: Make hero models
-run-name: "${{ inputs.only_look && 'Look at hero' || 'Hero' }}: ${{ inputs.assets }}"
+run-name: "${{ inputs.only_look && 'Look at hero' || inputs.photos_of && 'Photos of hero' || inputs.only_web && 'Light copy of hero' || 'Hero' }}: ${{ inputs.assets }}"
 on:
   workflow_dispatch:
     inputs:
@@ -19,8 +22,16 @@ on:
         description: Only pictures, to judge the recipes
         default: false
         type: boolean
+      photos_of:
+        description: Only take the pictures again, of the models from this run (its number) or from the release (the word release)
+        default: ""
+      only_web:
+        description: Only make the light copies for the gallery and the game again, of the models on the release
+        default: false
+        type: boolean
 permissions:
   contents: read
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -32,7 +43,9 @@ jobs:
       - id: names
         env:
           ASSETS: ${{ inputs.assets }}
-        run: python3 tools/hero/hero.py --check $ASSETS >> "$GITHUB_OUTPUT"
+        run: |
+          read -ra names <<< "$ASSETS"
+          python3 tools/hero/hero.py --check "${names[@]}" >> "$GITHUB_OUTPUT"
       - id: kept
         uses: actions/cache@v6
         with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}", lookup-only: true }
@@ -64,15 +77,43 @@ jobs:
           LD_LIBRARY_PATH: /tmp/tools/lib
         run: python3 tools/hero/hero.py "$NAME" --look --out out
       - name: Shape, textures, and GLB files
-        if: ${{ !inputs.only_look }}
+        if: ${{ !inputs.only_look && !inputs.only_web && inputs.photos_of == '' }}
         env:
           NAME: ${{ matrix.name }}
           SIZE: ${{ inputs.size }}
           BLENDER: /tmp/tools/blender/blender
           LD_LIBRARY_PATH: /tmp/tools/lib
         run: python3 tools/hero/hero.py "$NAME" --size "$SIZE" --out out
+      - name: New pictures of a finished model
+        id: again
+        if: ${{ inputs.photos_of != '' }}
+        env:
+          NAME: ${{ matrix.name }}
+          FROM: ${{ inputs.photos_of }}
+          GH_TOKEN: ${{ github.token }}
+          BLENDER: /tmp/tools/blender/blender
+          LD_LIBRARY_PATH: /tmp/tools/lib
+        run: |
+          mkdir -p out
+          if [ "$FROM" = release ]; then gh release download hero --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_*.glb" --dir out
+          else gh run download "$FROM" --repo "$GITHUB_REPOSITORY" --name "hero-$NAME" --dir out; fi
+          set -o pipefail; python3 tools/hero/thin.py out/*.glb | tee noted.txt
+          if grep -qv "has no leaves" noted.txt; then echo "noted=yes" >> "$GITHUB_OUTPUT"; fi
+          python3 tools/hero/hero.py "$NAME" --photos --out out
+      - name: Light copy of a finished model
+        if: inputs.only_web
+        env:
+          NAME: ${{ matrix.name }}
+          GH_TOKEN: ${{ github.token }}
+          BLENDER: /tmp/tools/blender/blender
+          LD_LIBRARY_PATH: /tmp/tools/lib
+        run: |
+          mkdir -p out
+          gh release download hero --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_2k.glb" --dir out
+          python3 tools/hero/hero.py "$NAME" --web --out out
+          rm "out/${NAME}_hero_2k.glb"
       - uses: actions/upload-artifact@v7
         with: { name: "look-${{ matrix.name }}", path: "out/look/${{ matrix.name }}", retention-days: 5 }
-      - if: ${{ !inputs.only_look }}
+      - if: ${{ !inputs.only_look && (inputs.photos_of == '' || steps.again.outputs.noted) }}
         uses: actions/upload-artifact@v7
         with: { name: "hero-${{ matrix.name }}", path: "out/*.glb", compression-level: 0, retention-days: 5 }

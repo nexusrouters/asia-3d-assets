@@ -6,6 +6,7 @@ import tempfile
 from contextlib import contextmanager
 from mathutils import noise
 TEXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "textures"); TMP = tempfile.mkdtemp()
+NOTES = {}  # how the surfaces of old buildings were painted (heritage.py)
 FINE = os.environ.get("DETAIL") == "0"  # built as the source of a hero model: round letters, and whatever else a script adds for a close camera
 # name: (texture set, metres per repeat, tint, options). white=True evens out the photo so the tint decides the colour.
 SURFACES = {
@@ -92,11 +93,11 @@ class Model:
     def window(self, x0, z0, x1, z1, frame="frame", bars=2, sill="concrete", louvre=False):
         w, h = x1 - x0, z1 - z0; t = .06; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
         for q in ((x0 + t / 2, cz, t, h), (x1 - t / 2, cz, t, h)): self.box(frame, (q[0], .06, q[1]), (q[2], .1, q[3]), 1)
-        for q in (z0 + t / 2, z1 - t / 2): self.box(frame, (cx, .06, q), (w, .1, t), 1, "x")
+        for q in (z0 + t / 2, z1 - t / 2): self.box(frame, (cx, .06, q), (w, .096, t), 1, "x")  # a little thinner than the uprights: two surfaces on one spot flicker
         for i in range(1, bars): self.box(frame, (x0 + w * i / bars, .06, cz), (t, .07, h), 1)
         self.quad("window_glass", (x0, .09, z0), (x1, .09, z0), (x1, .09, z1), (x0, .09, z1))
         if louvre: [self.box(frame, (cx, .05, z), (w - t, .05, .018), 2) for z in np.arange(z0 + .12, z1 - .08, .075)]
-        if sill: self.box(sill, (cx, -.03, z0 - .03), (w + .16, .22, .06), 1)
+        if sill: self.box(sill, (cx, -.03, z0 - .027), (w + .16, .22, .06), 1)
     def door(self, x0, x1, h, frame="frame", leaf="timber", leaves=2, z=0):
         w = x1 - x0; self.box(frame, (x0 + .04, .06, z + h / 2), (.08, .14, h)); self.box(frame, (x1 - .04, .06, z + h / 2), (.08, .14, h)); self.box(frame, ((x0 + x1) / 2, .06, z + h - .04), (w, .14, .08), along="x")
         for i in range(leaves):
@@ -194,7 +195,7 @@ def export_scenery(name, make, info, views=((32, 9), (205, 12)), zoom=1.0, indoo
         if level: bpy.data.objects.remove(o)
         else: first = o
         if not level: o.name = o.data.name = "_full"
-    first.name = name; v = np.empty(len(first.data.vertices) * 3); first.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=[name], material=[m.name for m in first.data.materials])
+    first.name = name; v = np.empty(len(first.data.vertices) * 3); first.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=[name], material=[m.name for m in first.data.materials], **(dict(aged=NOTES) if FINE and NOTES else {}))
     json.dump(info, open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); B = float(np.linalg.norm(d)); k = studio(B * .88, resample=40) if indoor else outdoors(B)
     hide_backs(one_sided)
     if ground is not None: bpy.data.objects["_floor"].location.z = ground
